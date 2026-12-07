@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalit — аренда без обмана</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product, calm and trustworthy: money and safety are at stake
+   IDEA a key tag and a notary stamp: every flat carries two stamps you can open
+   PICTURE the live catalogue: drawn flat interiors, two stamps, a match ring that re-sorts as sliders move
+   COLOUR white ground, Tashkent majolica turquoise leads, owner blue + staff green stamps, saffron for match
+   TYPE Onest 800 titles + Onest text (Cyrillic + Uzbek Latin)
+   LAYOUT laptop: priorities column left, cards right; phone: title, search, priorities drawer, cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1519);--panel:light-dark(#f4f7f7,#172026);--line:light-dark(#dce5e6,#2a363d);--ink:light-dark(#13212a,#e9f0f2);--mute:light-dark(#566a74,#9db0b8);--brand:light-dark(#0b6f7d,#3fc1cf);--brand-ink:light-dark(#ffffff,#06262b);--own:light-dark(#2459d6,#7aa2ff);--staff:light-dark(#11804a,#4fd38c);--gold:light-dark(#c98a00,#f4c34a);--warn:light-dark(#b4410f,#ff9a6b);--shadow:0 1px 2px rgb(0 0 0/.06),0 6px 20px rgb(0 0 0/.06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;transition:background .3s,color .3s}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:600;transition:transform .15s,background .2s,border-color .2s}
+.btn:hover{border-color:var(--brand)}.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:transparent;background:transparent}
+.muted{color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input[type=text],input[type=tel],input[type=number],input[type=date],select,textarea{min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;width:100%}
+textarea{min-height:84px;resize:vertical}
+label.f{display:grid;gap:6px;font-weight:600;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:10px max(4vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo svg{width:34px;height:34px}
+nav.main{display:flex;gap:4px;margin-left:12px;overflow-x:auto}
+nav.main a{flex:none;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:500;white-space:nowrap}
+nav.main a:hover{background:var(--panel)}
+.hd .sp{flex:1}
+.tools{display:flex;gap:6px;align-items:center}
+.tools select{width:auto;min-height:40px;padding:6px 8px;font-weight:600}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center}
+.icon-btn svg{width:20px;height:20px}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:800;border:0}
+@media(max-width:760px){nav.main{order:3;width:100%;margin-left:0}.hd{gap:8px}}
+</style>
+<header>
+ <div class="hd">
+  <a class="logo" href="#top" aria-label="Kalit">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="10" fill="var(--brand)"/><circle cx="15" cy="17" r="6.5" fill="none" stroke="var(--brand-ink)" stroke-width="3.2"/><path d="M20 21l10 10M26 27l3-3M23 24l3-3" stroke="var(--brand-ink)" stroke-width="3.2" stroke-linecap="round"/></svg>
+   Kalit
+  </a>
+  <nav class="main" aria-label="Main">
+   <a href="#catalog" data-i="nav_list">Квартиры</a>
+   <a href="#how" data-i="nav_how">Как мы проверяем</a>
+   <a href="#owners" data-i="nav_owner">Сдать квартиру</a>
+  </nav>
+  <span class="sp"></span>
+  <div class="tools">
+   <label class="sr" for="langSel">Language</label>
+   <select id="langSel"><option value="ru">RU</option><option value="uz">UZ</option><option value="en">EN</option></select>
+   <button class="icon-btn" id="themeBtn" aria-label="Theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+   <span id="authSlot"></span>
+  </div>
+ </div>
+</header>
+
+<style>
+.hero{background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 9%,var(--bg)),var(--bg));border-bottom:1px solid var(--line)}
+.hero-g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.hero h1{font-size:clamp(30px,4.4vw,50px);font-weight:800;max-width:15ch}
+.hero p.lead{font-size:17px;max-width:58ch;margin:14px 0 20px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mute)}
+.search{display:flex;gap:8px;margin-top:4px;max-width:620px}
+.search input{flex:1}
+.stamps{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+@media(max-width:760px){.hero-g{grid-template-columns:1fr}}
+</style>
+<section class="hero band" id="top">
+ <div class="wrap hero-g">
+  <div>
+   <h1 data-i="hero_t">Квартиры в Ташкенте, которые проверил человек</h1>
+   <p class="lead" data-i="hero_s">Две отметки на каждой квартире: владелец подтвердил личность и право собственности, сотрудник побывал на месте. Подбор — по тому, что важно именно вам.</p>
+   <form class="search" id="searchForm" role="search">
+    <label class="sr" for="q" data-i="search_ph">Район, метро или вуз</label>
+    <input id="q" type="text" data-ip="search_ph" placeholder="Район, метро или вуз" autocomplete="off">
+    <button class="btn pri" type="submit" data-i="search_btn">Найти</button>
+   </form>
+   <div class="stamps" id="heroStamps"></div>
+  </div>
+  <div class="stats" id="stats"></div>
+ </div>
+</section>
+
+<style>
+.app{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;align-items:start}
+.side{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:18px}
+.side h2{font-size:20px}
+.side .sub{font-size:13px;color:var(--mute);margin-top:4px}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;transition:background .2s,border-color .2s,color .2s}
+.chip[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.prio{display:grid;gap:12px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center}
+.pr label{font-weight:600;font-size:14px}
+.pr output{font-size:12px;color:var(--mute);white-space:nowrap}
+.pr input{grid-column:1/-1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--brand) var(--p,0%),var(--line) var(--p,0%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--brand) var(--p,0%),var(--line) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--brand);margin-top:-8px;box-shadow:var(--shadow)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--brand)}
+.grp{display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
+.grp h3{font-size:15px}
+.chk{display:flex;align-items:center;gap:10px;min-height:36px;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--brand)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.sideToggle{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;max-height:none;display:none}.side.open{display:grid}.sideToggle{display:flex}}
+</style>
+<section class="band" id="catalog">
+ <div class="wrap">
+  <p class="muted" style="font-size:13px;margin:0 0 14px" data-i="demo_note">Демо-версия: квартиры — примеры на основе реальных районов и средних цен рынка, фото — иллюстрации, расстояния приблизительные.</p>
+  <button class="btn sideToggle" id="sideToggle" aria-expanded="false" aria-controls="side" style="width:100%;margin-bottom:14px"><span data-i="prio_t">Что важно рядом с домом</span></button>
+  <div class="app">
+   <aside class="side" id="side">
+    <div>
+     <h2 data-i="prio_t">Что важно рядом с домом</h2>
+     <p class="sub" data-i="prio_s">Двигайте ползунки — список пересортируется сразу</p>
+    </div>
+    <div class="presets" id="presets"></div>
+    <div class="prio" id="prio"></div>
+    <label class="f"><span data-i="uni_pick">Мой вуз</span><select id="uniSel"></select></label>
+    <div class="grp">
+     <div class="pr"><label for="budget" data-i="budget">Бюджет в месяц</label><output id="budgetOut">$600</output><input id="budget" type="range" min="250" max="1500" step="10" value="600"></div>
+    </div>
+    <div class="grp">
+     <h3 data-i="filters">Фильтры</h3>
+     <div><div style="font-size:14px;font-weight:600;margin-bottom:6px" data-i="rooms">Комнаты</div><div class="seg" id="roomsSeg"></div></div>
+     <label class="chk"><input type="checkbox" id="fBoth"><span data-i="f_both">Только с двумя отметками</span></label>
+     <label class="chk"><input type="checkbox" id="fAc"><span data-i="f_ac">Кондиционер</span></label>
+     <label class="chk"><input type="checkbox" id="fFurn"><span data-i="f_furn">С мебелью</span></label>
+     <label class="chk"><input type="checkbox" id="fStud"><span data-i="f_stud">Можно студентам</span></label>
+     <label class="chk"><input type="checkbox" id="fPets"><span data-i="f_pets">Можно с животными</span></label>
+     <button class="btn" id="resetBtn" data-i="reset">Сбросить</button>
+    </div>
+   </aside>
+   <div>
+    <div class="bar" id="bar"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.bar h2{font-size:22px}
+.bar .sp{flex:1}
+.bar select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s,border-color .25s;cursor:pointer}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
+.ph{position:relative;aspect-ratio:16/10;background:var(--panel)}
+.ph svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ring{position:absolute;right:10px;top:10px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--v)*1%),color-mix(in srgb,var(--bg) 70%,transparent) 0);box-shadow:var(--shadow)}
+.ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--bg)}
+.ring b{position:relative;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.fav{position:absolute;left:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:color-mix(in srgb,var(--bg) 88%,transparent);display:grid;place-items:center;box-shadow:var(--shadow)}
+.fav svg{width:22px;height:22px;transition:transform .2s}
+.fav[aria-pressed=true] svg{fill:#e2445c;stroke:#e2445c}
+.fav.pop svg{animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.cb{padding:14px 16px 16px;display:grid;gap:8px;flex:1}
+.price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price b{font-size:24px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.price span{font-size:13px;color:var(--mute);white-space:nowrap}
+.ttl{font-weight:700;font-size:16px}
+.meta{font-size:14px;color:var(--mute)}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.bdg{display:inline-flex;align-items:center;gap:5px;padding:4px 9px 4px 6px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap;border:1px solid}
+.bdg svg{width:16px;height:16px;flex:none}
+.bdg.o{color:var(--own);border-color:color-mix(in srgb,var(--own) 35%,transparent);background:color-mix(in srgb,var(--own) 8%,var(--bg))}
+.bdg.s{color:var(--staff);border-color:color-mix(in srgb,var(--staff) 35%,transparent);background:color-mix(in srgb,var(--staff) 8%,var(--bg))}
+.bdg.p{color:var(--mute);border-color:var(--line);border-style:dashed}
+.bdg.stamp{animation:stamp .28s cubic-bezier(.2,.8,.2,1.4) both}
+@keyframes stamp{from{transform:scale(1.4);opacity:0}to{transform:none;opacity:1}}
+.why{display:flex;gap:6px;flex-wrap:wrap}
+.why span{font-size:12.5px;padding:3px 8px;border-radius:8px;background:var(--panel);white-space:nowrap}
+.why span.bad{color:var(--warn)}
+.mine{position:absolute;left:60px;top:18px;font-size:12px;font-weight:700;background:var(--gold);color:#1b1300;padding:3px 8px;border-radius:999px}
+.skel .ph,.skel .ln{background:linear-gradient(90deg,var(--panel) 0%,color-mix(in srgb,var(--line) 70%,var(--panel)) 50%,var(--panel) 100%);background-size:200% 100%;animation:sh 1.1s linear infinite}
+.skel .ln{height:14px;border-radius:7px}
+@keyframes sh{to{background-position:-200% 0}}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;border:1px dashed var(--line);border-radius:20px}
+.empty svg{width:90px;height:90px}
+</style>
+
+<style>
+#how .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+#how h2,#owners h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+#how .lead{color:var(--mute);max-width:62ch;margin:10px 0 0}
+.vcard{border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center}
+.vcard svg{width:120px;height:120px}
+.vcard h3{font-size:22px;margin-bottom:8px}
+.vcard ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.vcard.o{background:color-mix(in srgb,var(--own) 6%,var(--bg))}
+.vcard.s{background:color-mix(in srgb,var(--staff) 6%,var(--bg))}
+.note{margin-top:16px;padding:12px 16px;border-radius:14px;background:var(--panel);font-size:15px}
+#owners{background:var(--brand);color:var(--brand-ink)}
+#owners .g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+#owners p{max-width:60ch;margin:10px 0 0;opacity:.92}
+#owners .btn{background:var(--brand-ink);color:var(--brand);border-color:var(--brand-ink);min-height:52px;font-size:17px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .g{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:760px){#how .g{grid-template-columns:1fr}.vcard{grid-template-columns:80px minmax(0,1fr)}.vcard svg{width:80px;height:80px}#owners .g{grid-template-columns:1fr}}
+</style>
+<section class="band" id="how">
+ <div class="wrap">
+  <h2 data-i="how_t">Как мы проверяем квартиры</h2>
+  <p class="lead" data-i="how_s">Две независимые проверки. Каждую отметку можно открыть и увидеть, что именно проверено и когда.</p>
+  <div class="g">
+   <div class="vcard o"><svg viewBox="0 0 120 120" aria-hidden="true" id="bigOwn"></svg><div><h3 data-i="how_o_t">Проверено владельцем</h3><ol><li data-i="how_o_1">Личность через MyID</li><li data-i="how_o_2">Документ о собственности из кадастра</li><li data-i="how_o_3">Свежее видео квартиры с датой</li></ol></div></div>
+   <div class="vcard s"><svg viewBox="0 0 120 120" aria-hidden="true" id="bigStaff"></svg><div><h3 data-i="how_s_t">Проверено сотрудником</h3><ol><li data-i="how_s_1">Сотрудник Kalit приезжает на место</li><li data-i="how_s_2">Чек-лист из 15 пунктов</li><li data-i="how_s_3">Повторная проверка каждые 90 дней</li></ol></div></div>
+  </div>
+  <p class="note" data-i="how_r">Пожаловались — отметка снимается до новой проверки. Отметки не гарантируют соседей, будущий ремонт и поведение хозяина после заселения.</p>
+ </div>
+</section>
+
+<section class="band" id="owners">
+ <div class="wrap g">
+  <div><h2 data-i="ob_t">Сдаёте квартиру?</h2><p data-i="ob_s">Квартиры с двумя отметками выделяются в каталоге и стоят выше в подборе. Проверка владельца — онлайн за несколько минут.</p></div>
+  <button class="btn" id="ownerCta" data-i="ob_btn">Разместить квартиру</button>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap g">
+  <span data-i="ft_demo">Kalit — демо-проект для стартап-турнира. Квартиры, сотрудники и даты — примеры.</span>
+  <span><span data-i="ft_src">Цены — вокруг медианы аренды по Ташкенту за ноябрь 2026:</span> <a href="https://www.spot.uz/ru/2026/12/03/real-estate/" style="color:inherit">Spot.uz / kvadro²</a></span>
+ </div>
+</footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:rgb(5 15 20/.55);display:none;align-items:flex-end;justify-content:center;padding:0}
+.ov.on{display:flex;animation:fd .2s}
+@keyframes fd{from{opacity:0}}
+.mdl{background:var(--bg);width:min(760px,100%);max-height:94vh;overflow:auto;border-radius:24px 24px 0 0;box-shadow:0 20px 60px rgb(0 0 0/.3);animation:up .3s cubic-bezier(.2,.8,.2,1)}
+.mdl.sm{width:min(460px,100%)}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@media(min-width:700px){.ov{align-items:center;padding:24px}.mdl{border-radius:24px}}
+.mh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.mh h2{font-size:19px;flex:1}
+.mb{padding:18px;display:grid;gap:18px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal>div{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/9;position:relative}
+.gal svg{position:absolute;inset:0;width:100%;height:100%}
+.galw{position:relative}
+.galw .nv{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:color-mix(in srgb,var(--bg) 85%,transparent);box-shadow:var(--shadow);font-size:20px;font-weight:700}
+.galw .nv.l{left:10px}.galw .nv.r{right:10px}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.55}.dots i.on{opacity:1}
+.sec h3{font-size:17px;margin-bottom:10px}
+.vb{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.vb details{border-top:1px solid var(--line)}
+.vb details:first-child{border-top:0}
+.vb summary{display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer;list-style:none;font-weight:700}
+.vb summary::-webkit-details-marker{display:none}
+.vb summary svg.bi{width:30px;height:30px;flex:none}
+.vb summary small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.vb .in{padding:0 14px 14px 54px;font-size:15px}
+.cl{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 14px}
+.cl li{display:flex;gap:8px;font-size:14px}
+.cl li::before{content:"✓";color:var(--staff);font-weight:800}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.row .tr{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.row .tr i{display:block;height:100%;background:var(--gold);border-radius:8px;transition:width .4s}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.row.off{opacity:.45}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+@media(max-width:520px){.mdl .acts>.btn.pri{flex:1 1 100%}.mdl .acts>.btn:not(.pri){flex:1 1 0}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:#fff}
+.kv div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--panel);border-radius:12px;font-size:14px}
+.kv b{white-space:nowrap}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{padding:6px 10px;border-radius:10px;background:var(--panel);font-size:14px}
+.pills span.no{text-decoration:line-through;opacity:.55}
+.mapfig{position:relative;height:260px;border-radius:16px;background:var(--panel);overflow:hidden}
+.mapfig svg{position:absolute;inset:0;width:100%;height:100%}
+.mapfig text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;font-size:13px;fill:var(--ink)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--bg);padding:12px 18px;border-top:1px solid var(--line)}
+.acts .btn.pri{flex:1}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.tabs button{white-space:nowrap}
+.steps{display:flex;gap:6px}
+.steps i{flex:1;height:6px;border-radius:6px;background:var(--line);transition:background .3s}
+.steps i.on{background:var(--brand)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 3em}}
+.ck{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px}
+.ck.done{border-color:var(--own);background:color-mix(in srgb,var(--own) 7%,var(--bg))}
+.ck .st{font-size:14px;font-weight:700;color:var(--own)}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumbs img{width:72px;height:54px;object-fit:cover;border-radius:8px}
+.err{color:var(--warn);font-size:14px;min-height:1em}
+.li{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px}
+.li .t{width:84px;height:56px;border-radius:10px;overflow:hidden;position:relative;flex:none}
+.li .t svg{position:absolute;inset:0;width:100%;height:100%}
+.li .x{flex:1;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:600;box-shadow:var(--shadow);max-width:calc(100% - 32px);animation:up .25s}
+.code-hint{font-size:13px;color:var(--mute)}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="mdl" id="mdl"></div></div>
+<div class="ov" id="ov2" role="dialog" aria-modal="true"><div class="mdl sm" id="mdl2"></div></div>
+
+<script>
+{
+/* ---------- i18n ---------- */
+const T={
+ru:{nav_list:"Квартиры",nav_how:"Как мы проверяем",nav_owner:"Сдать квартиру",login:"Войти",hero_t:"Квартиры в Ташкенте, которые проверил человек",hero_s:"Две отметки на каждой квартире: владелец подтвердил личность и право собственности, сотрудник побывал на месте. Подбор — по тому, что важно именно вам.",st_total:"квартир в каталоге",st_both:"с двумя отметками",st_med:"медиана за 1-комн. в каталоге",search_ph:"Район, метро или вуз",search_btn:"Найти",demo_note:"Демо-версия: квартиры — примеры на основе реальных районов и средних цен рынка, фото — иллюстрации, расстояния приблизительные.",prio_t:"Что важно рядом с домом",prio_s:"Двигайте ползунки — список пересортируется сразу",p_student:"Студент",p_family:"Семья",p_center:"Работаю в центре",p_econ:"Экономлю",k_price:"Цена",k_metro:"Метро",k_uni:"Вуз / колледж",k_shop:"Продуктовый",k_cafe:"Кафе",k_park:"Парк",k_clinic:"Клиника",k_school:"Школа / детсад",k_gym:"Спортзал",lv:["не важно","немного","важно","очень важно"],uni_pick:"Мой вуз",budget:"Бюджет в месяц",filters:"Фильтры",rooms:"Комнаты",any:"Любое",f_both:"Только с двумя отметками",f_ac:"Кондиционер",f_furn:"С мебелью",f_stud:"Можно студентам",f_pets:"Можно с животными",reset:"Сбросить",s_match:"По совпадению",s_up:"Сначала дешевле",s_down:"Сначала дороже",s_new:"Сначала новые",found:"Найдено: {n}",empty_t:"Ничего не нашлось",empty_s:"Ослабьте фильтры или увеличьте бюджет.",b_owner:"Владелец",b_staff:"Сотрудник",b_owner_f:"Проверено владельцем",b_staff_f:"Проверено сотрудником",b_pending:"Ожидает проверки",match:"совпадение",pm:"/мес",total:"итого ~{v} с коммуналкой",rs:"комн.",fl:"этаж",walk:"{m} мин пешком до м. {s}",title:"{r}-комнатная квартира",d_book:"Записаться на просмотр",d_report:"Пожаловаться",d_fav:"В избранное",d_faved:"В избранном",d_price:"Стоимость",d_rent:"Аренда",d_util:"Коммуналка (оценка)",d_tot:"Итого в месяц",d_match:"Почему совпадение {v}%",d_near:"Что рядом",d_amen:"Удобства и правила",d_ver:"Проверка",d_owner_txt:"Личность подтверждена через MyID, документ о собственности сверен с кадастром, видео квартиры снято {d}.",d_owner_no:"Владелец ещё не прошёл проверку.",d_staff_txt:"Сотрудник побывал в квартире {d}. Проверил(а): {n}. Действует до {e}.",d_staff_no:"Сотрудник ещё не был в этой квартире — визит запланирован.",d_cl:"Чек-лист сотрудника",d_not:"Что отметки не гарантируют: соседей, будущий ремонт и поведение хозяина после заселения.",d_rev:"Отзывы жильцов",d_rev_e:"Отзывы появятся после первых заселений через Kalit.",d_map:"Схема окрестностей",d_area:"Площадь",d_floor:"Этаж",d_type:"Дом",d_added:"Добавлено",a_furn:"Мебель",a_ac:"Кондиционер",a_wash:"Стиральная машина",a_net:"Интернет",a_park:"Парковка",a_gen:"Стабилизатор / генератор в доме",a_stud:"Можно студентам",a_pets:"Можно с животными",t_new:"новостройка",t_old:"вторичка",n_metro:"Метро {s}",n_uni:"{u}",n_shop:"Продуктовый",n_cafe:"Кафе в 500 м",n_park:"Парк или сквер",n_clinic:"Клиника",n_school:"Школа / детсад",n_gym:"Спортзал",cl:["Адрес совпадает с объявлением","Фото соответствуют квартире","Хозяин совпадает с MyID","Двери и замки исправны","Окна закрываются плотно","Нет протечек и плесени","Электрика и розетки работают","Газовая плита исправна","Горячая и холодная вода","Кондиционер работает","Стиральная машина работает","Мебель как на фото","Интернет подключён","Подъезд и лифт в порядке","Цена совпадает с объявлением"],bk_t:"Запись на просмотр",bk_date:"Дата",bk_time:"Время",bk_note:"Комментарий хозяину",bk_send:"Отправить заявку",bk_done:"Заявка сохранена в профиле. В демо она не уходит хозяину.",rp_t:"Пожаловаться на объявление",rp:["Квартира не соответствует фото","Просят предоплату до просмотра","Хозяин не тот, кто указан","Другое"],rp_send:"Отправить",rp_done:"Спасибо! В настоящей версии отметка снимется до повторной проверки.",au_login:"Вход",au_reg:"Регистрация",au_phone:"Номер телефона",au_name:"Имя",au_role:"Я хочу",au_r:"Снять квартиру",au_o:"Сдать квартиру",au_get:"Получить код",au_code:"Код из SMS",au_hint:"Демо: SMS не отправляется, код — 1234",au_ok:"Подтвердить",au_bad:"Неверный код",au_nf:"Аккаунт с этим номером не найден — зарегистрируйтесь.",au_ex:"Этот номер уже зарегистрирован — войдите.",au_need:"Войдите, чтобы продолжить",au_pbad:"Введите 9 цифр после +998",au_nbad:"Введите имя",pr_t:"Профиль",pr_favs:"Избранное",pr_req:"Заявки",pr_list:"Мои объявления",pr_set:"Настройки",pr_ef:"Пока пусто. Нажмите на сердечко у квартиры.",pr_er:"Заявок пока нет.",pr_el:"Объявлений нет.",se_name:"Имя",se_lang:"Язык",se_theme:"Тема",th_sys:"Как в системе",th_light:"Светлая",th_dark:"Тёмная",se_notif:"Уведомления",no1:"Новые квартиры под мои приоритеты",no2:"Напоминать о повторной проверке",se_save:"Сохранить",se_out:"Выйти",se_del:"Удалить аккаунт",se_delq:"Удалить аккаунт и все данные в этом браузере? Это нельзя отменить.",yes:"Удалить",cancel:"Отмена",saved:"Сохранено",ow_t:"Сдать квартиру",ow_s:["Квартира","Проверка владельца","Визит сотрудника"],ow_d:"Район",ow_m:"Ближайшее метро",ow_r:"Комнат",ow_a:"Площадь, м²",ow_f:"Этаж",ow_fs:"Этажей в доме",ow_p:"Цена, $ в месяц",ow_u:"Коммуналка, $ примерно",ow_am:"Удобства",ow_ph:"Фото (до 6)",ow_next:"Далее",ow_back:"Назад",ow_myid:"Подтвердить через MyID",ow_doc:"Документ о собственности",ow_vid:"Видео квартиры (до 60 сек)",ow_upl:"Загрузить",ow_ok:"Готово",ow_n2:"Документы видит только сотрудник Kalit. В демо файлы не покидают ваш браузер.",ow_visit:"Удобная дата визита сотрудника",ow_fin:"Опубликовать",ow_done:"Объявление опубликовано. Визит сотрудника запланирован на {d}.",ow_prog:"Проверка владельца: {n} из 3",ow_err:"Укажите цену и площадь",mine:"Ваше",how_t:"Как мы проверяем квартиры",how_s:"Две независимые проверки. Каждую отметку можно открыть и увидеть, что именно проверено и когда.",how_o_t:"Проверено владельцем",how_o_1:"Личность через MyID",how_o_2:"Документ о собственности из кадастра",how_o_3:"Свежее видео квартиры с датой",how_s_t:"Проверено сотрудником",how_s_1:"Сотрудник Kalit приезжает на место",how_s_2:"Чек-лист из 15 пунктов",how_s_3:"Повторная проверка каждые 90 дней",how_r:"Пожаловались — отметка снимается до новой проверки. Отметки не гарантируют соседей, будущий ремонт и поведение хозяина после заселения.",ob_t:"Сдаёте квартиру?",ob_s:"Квартиры с двумя отметками выделяются в каталоге и стоят выше в подборе. Проверка владельца — онлайн за несколько минут.",ob_btn:"Разместить квартиру",ft_demo:"Kalit — демо-проект для стартап-турнира. Квартиры, сотрудники и даты — примеры.",ft_src:"Цены — вокруг медианы аренды по Ташкенту за ноябрь 2026:",close:"Закрыть",t_fav:"Добавлено в избранное",t_unfav:"Убрано из избранного",t_hi:"Здравствуйте, {n}!",t_out:"Вы вышли",t_del:"Аккаунт удалён",dist:" р-н",days:"{n} дн. назад",today:"сегодня",km:"км",m:"м",min:"мин",wc_metro:"метро {v} мин",wc_uni:"{u} — {v} км",wc_bud:"в бюджете",wc_over:"дороже бюджета",wc_shop:"магазин {v} м",wc_cafe:"{v} кафе рядом",wc_park:"парк {v} м",wc_clinic:"клиника {v} м",wc_school:"школа {v} м",wc_gym:"зал {v} м",hero_o:"Владелец: MyID + документ + видео",hero_s2:"Сотрудник: визит + 15 пунктов",you:"Вы здесь",exp:"истекает",profile:"Профиль"},
+uz:{nav_list:"Kvartiralar",nav_how:"Qanday tekshiramiz",nav_owner:"Kvartira ijaraga berish",login:"Kirish",hero_t:"Toshkentdagi kvartiralar — inson tomonidan tekshirilgan",hero_s:"Har bir kvartirada ikki belgi: egasi shaxsini va mulk huquqini tasdiqlagan, xodim joyida bo‘lgan. Tanlov — aynan siz uchun muhim narsalar bo‘yicha.",st_total:"katalogdagi kvartiralar",st_both:"ikki belgili",st_med:"1 xonali mediana (katalog)",search_ph:"Tuman, metro yoki OTM",search_btn:"Topish",demo_note:"Demo-versiya: kvartiralar — haqiqiy tumanlar va o‘rtacha bozor narxlari asosidagi namunalar, rasmlar — illyustratsiya, masofalar taxminiy.",prio_t:"Uy yonida nima muhim",prio_s:"Slayderlarni suring — ro‘yxat darhol qayta saralanadi",p_student:"Talaba",p_family:"Oila",p_center:"Markazda ishlayman",p_econ:"Tejayman",k_price:"Narx",k_metro:"Metro",k_uni:"OTM / kollej",k_shop:"Oziq-ovqat do‘koni",k_cafe:"Kafe",k_park:"Bog‘",k_clinic:"Klinika",k_school:"Maktab / bog‘cha",k_gym:"Sport zal",lv:["muhim emas","biroz","muhim","juda muhim"],uni_pick:"Mening OTMim",budget:"Oylik byudjet",filters:"Filtrlar",rooms:"Xonalar",any:"Istalgan",f_both:"Faqat ikki belgili",f_ac:"Konditsioner",f_furn:"Mebelli",f_stud:"Talabalarga mumkin",f_pets:"Hayvon bilan mumkin",reset:"Tozalash",s_match:"Moslik bo‘yicha",s_up:"Avval arzon",s_down:"Avval qimmat",s_new:"Avval yangi",found:"Topildi: {n}",empty_t:"Hech narsa topilmadi",empty_s:"Filtrlarni yumshating yoki byudjetni oshiring.",b_owner:"Egasi",b_staff:"Xodim",b_owner_f:"Egasi tomonidan tekshirilgan",b_staff_f:"Xodim tomonidan tekshirilgan",b_pending:"Tekshiruv kutilmoqda",match:"moslik",pm:"/oy",total:"kommunal bilan ~{v}",rs:"xona",fl:"qavat",walk:"{s} metrosigacha piyoda {m} daq",title:"{r} xonali kvartira",d_book:"Ko‘rishga yozilish",d_report:"Shikoyat qilish",d_fav:"Sevimlilarga",d_faved:"Sevimlilarda",d_price:"Narx",d_rent:"Ijara",d_util:"Kommunal (taxminan)",d_tot:"Oyiga jami",d_match:"Nega moslik {v}%",d_near:"Yaqin atrofda",d_amen:"Qulayliklar va qoidalar",d_ver:"Tekshiruv",d_owner_txt:"Shaxs MyID orqali tasdiqlangan, mulk hujjati kadastr bilan solishtirilgan, kvartira videosi {d} olingan.",d_owner_no:"Egasi hali tekshiruvdan o‘tmagan.",d_staff_txt:"Xodim kvartirada {d} bo‘lgan. Tekshirdi: {n}. {e} gacha amal qiladi.",d_staff_no:"Xodim hali bu kvartirada bo‘lmagan — tashrif rejalashtirilgan.",d_cl:"Xodim chek-listi",d_not:"Belgilar kafolatlamaydi: qo‘shnilarni, kelajakdagi ta’mirni va egasining keyingi xatti-harakatini.",d_rev:"Ijarachilar fikri",d_rev_e:"Fikrlar Kalit orqali birinchi ko‘chib kirishlardan keyin paydo bo‘ladi.",d_map:"Atrof sxemasi",d_area:"Maydon",d_floor:"Qavat",d_type:"Uy",d_added:"Qo‘shilgan",a_furn:"Mebel",a_ac:"Konditsioner",a_wash:"Kir yuvish mashinasi",a_net:"Internet",a_park:"Avtoturargoh",a_gen:"Uyda stabilizator / generator",a_stud:"Talabalarga mumkin",a_pets:"Hayvon bilan mumkin",t_new:"yangi bino",t_old:"ikkilamchi",n_metro:"{s} metrosi",n_uni:"{u}",n_shop:"Oziq-ovqat do‘koni",n_cafe:"500 m ichida kafe",n_park:"Bog‘ yoki xiyobon",n_clinic:"Klinika",n_school:"Maktab / bog‘cha",n_gym:"Sport zal",cl:["Manzil e’longa mos","Rasmlar kvartiraga mos","Egasi MyID bilan mos","Eshik va qulflar soz","Derazalar zich yopiladi","Oqish va mog‘or yo‘q","Elektr va rozetkalar ishlaydi","Gaz plitasi soz","Issiq va sovuq suv","Konditsioner ishlaydi","Kir mashinasi ishlaydi","Mebel rasmdagidek","Internet ulangan","Podyezd va lift joyida","Narx e’longa mos"],bk_t:"Ko‘rishga yozilish",bk_date:"Sana",bk_time:"Vaqt",bk_note:"Egasiga izoh",bk_send:"Ariza yuborish",bk_done:"Ariza profilingizda saqlandi. Demoda u egasiga yuborilmaydi.",rp_t:"E’lon ustidan shikoyat",rp:["Kvartira rasmga mos emas","Ko‘rishdan oldin oldindan to‘lov so‘rashmoqda","Egasi ko‘rsatilgan shaxs emas","Boshqa"],rp_send:"Yuborish",rp_done:"Rahmat! Haqiqiy versiyada belgi qayta tekshiruvgacha olib tashlanadi.",au_login:"Kirish",au_reg:"Ro‘yxatdan o‘tish",au_phone:"Telefon raqami",au_name:"Ism",au_role:"Men",au_r:"Kvartira ijaraga olmoqchiman",au_o:"Kvartira ijaraga bermoqchiman",au_get:"Kod olish",au_code:"SMS kodi",au_hint:"Demo: SMS yuborilmaydi, kod — 1234",au_ok:"Tasdiqlash",au_bad:"Kod noto‘g‘ri",au_nf:"Bu raqam bilan akkaunt topilmadi — ro‘yxatdan o‘ting.",au_ex:"Bu raqam allaqachon ro‘yxatdan o‘tgan — kiring.",au_need:"Davom etish uchun kiring",au_pbad:"+998 dan keyin 9 ta raqam kiriting",au_nbad:"Ismingizni kiriting",pr_t:"Profil",pr_favs:"Sevimlilar",pr_req:"Arizalar",pr_list:"E’lonlarim",pr_set:"Sozlamalar",pr_ef:"Hozircha bo‘sh. Kvartiradagi yurakchani bosing.",pr_er:"Arizalar yo‘q.",pr_el:"E’lonlar yo‘q.",se_name:"Ism",se_lang:"Til",se_theme:"Mavzu",th_sys:"Tizimdagidek",th_light:"Yorug‘",th_dark:"Qorong‘i",se_notif:"Bildirishnomalar",no1:"Ustuvorliklarimga mos yangi kvartiralar",no2:"Qayta tekshiruv haqida eslatish",se_save:"Saqlash",se_out:"Chiqish",se_del:"Akkauntni o‘chirish",se_delq:"Akkaunt va ushbu brauzerdagi barcha ma’lumotlar o‘chirilsinmi? Buni qaytarib bo‘lmaydi.",yes:"O‘chirish",cancel:"Bekor qilish",saved:"Saqlandi",ow_t:"Kvartira ijaraga berish",ow_s:["Kvartira","Egasini tekshirish","Xodim tashrifi"],ow_d:"Tuman",ow_m:"Eng yaqin metro",ow_r:"Xonalar",ow_a:"Maydon, m²",ow_f:"Qavat",ow_fs:"Uy qavatlari",ow_p:"Narx, $ oyiga",ow_u:"Kommunal, $ taxminan",ow_am:"Qulayliklar",ow_ph:"Rasmlar (6 tagacha)",ow_next:"Keyingi",ow_back:"Orqaga",ow_myid:"MyID orqali tasdiqlash",ow_doc:"Mulk hujjati",ow_vid:"Kvartira videosi (60 soniyagacha)",ow_upl:"Yuklash",ow_ok:"Tayyor",ow_n2:"Hujjatlarni faqat Kalit xodimi ko‘radi. Demoda fayllar brauzeringizdan chiqmaydi.",ow_visit:"Xodim tashrifi uchun qulay sana",ow_fin:"E’lon qilish",ow_done:"E’lon joylandi. Xodim tashrifi {d} ga rejalashtirildi.",ow_prog:"Egasini tekshirish: 3 dan {n}",ow_err:"Narx va maydonni kiriting",mine:"Sizniki",how_t:"Kvartiralarni qanday tekshiramiz",how_s:"Ikki mustaqil tekshiruv. Har bir belgini ochib, nima va qachon tekshirilganini ko‘rish mumkin.",how_o_t:"Egasi tomonidan tekshirilgan",how_o_1:"MyID orqali shaxs",how_o_2:"Kadastrdan mulk hujjati",how_o_3:"Sanali yangi kvartira videosi",how_s_t:"Xodim tomonidan tekshirilgan",how_s_1:"Kalit xodimi joyiga boradi",how_s_2:"15 bandli chek-list",how_s_3:"Har 90 kunda qayta tekshiruv",how_r:"Shikoyat bo‘lsa — belgi yangi tekshiruvgacha olib tashlanadi. Belgilar qo‘shnilarni, kelajakdagi ta’mirni va egasining keyingi xatti-harakatini kafolatlamaydi.",ob_t:"Kvartira ijaraga berasizmi?",ob_s:"Ikki belgili kvartiralar katalogda ajralib turadi va tanlovda yuqorida turadi. Egasini tekshirish — bir necha daqiqada onlayn.",ob_btn:"Kvartirani joylash",ft_demo:"Kalit — startap-turnir uchun demo-loyiha. Kvartiralar, xodimlar va sanalar — namuna.",ft_src:"Narxlar — 2026-yil noyabr Toshkent ijara medianasi atrofida:",close:"Yopish",t_fav:"Sevimlilarga qo‘shildi",t_unfav:"Sevimlilardan olindi",t_hi:"Assalomu alaykum, {n}!",t_out:"Chiqdingiz",t_del:"Akkaunt o‘chirildi",dist:" tumani",days:"{n} kun oldin",today:"bugun",km:"km",m:"m",min:"daq",wc_metro:"metro {v} daq",wc_uni:"{u} — {v} km",wc_bud:"byudjetda",wc_over:"byudjetdan qimmat",wc_shop:"do‘kon {v} m",wc_cafe:"yaqinda {v} kafe",wc_park:"bog‘ {v} m",wc_clinic:"klinika {v} m",wc_school:"maktab {v} m",wc_gym:"zal {v} m",hero_o:"Egasi: MyID + hujjat + video",hero_s2:"Xodim: tashrif + 15 band",you:"Siz shu yerdasiz",exp:"tugaydi",profile:"Profil"},
+en:{nav_list:"Apartments",nav_how:"How we verify",nav_owner:"List your flat",login:"Log in",hero_t:"Tashkent apartments checked by a real person",hero_s:"Every flat can carry two stamps: the owner proved identity and ownership, and our staff visited in person. Results are ranked by what matters to you.",st_total:"apartments listed",st_both:"with both stamps",st_med:"median 1-room in catalogue",search_ph:"District, metro or university",search_btn:"Search",demo_note:"Demo: listings are examples based on real districts and average market prices, pictures are illustrations, distances are approximate.",prio_t:"What matters near home",prio_s:"Move the sliders — the list re-sorts instantly",p_student:"Student",p_family:"Family",p_center:"Work downtown",p_econ:"Saving money",k_price:"Price",k_metro:"Metro",k_uni:"University / college",k_shop:"Grocery",k_cafe:"Cafés",k_park:"Park",k_clinic:"Clinic",k_school:"School / kindergarten",k_gym:"Gym",lv:["not important","a little","important","very important"],uni_pick:"My university",budget:"Monthly budget",filters:"Filters",rooms:"Rooms",any:"Any",f_both:"Only with both stamps",f_ac:"Air conditioning",f_furn:"Furnished",f_stud:"Students welcome",f_pets:"Pets allowed",reset:"Reset",s_match:"Best match",s_up:"Cheapest first",s_down:"Priciest first",s_new:"Newest first",found:"Found: {n}",empty_t:"Nothing found",empty_s:"Loosen the filters or raise your budget.",b_owner:"Owner",b_staff:"Staff",b_owner_f:"Verified by owner",b_staff_f:"Verified by staff",b_pending:"Awaiting check",match:"match",pm:"/mo",total:"~{v} with utilities",rs:"rm",fl:"floor",walk:"{m} min walk to {s} metro",title:"{r}-room apartment",d_book:"Book a viewing",d_report:"Report",d_fav:"Save",d_faved:"Saved",d_price:"Cost",d_rent:"Rent",d_util:"Utilities (estimate)",d_tot:"Total per month",d_match:"Why it's a {v}% match",d_near:"Nearby",d_amen:"Amenities and rules",d_ver:"Verification",d_owner_txt:"Identity confirmed via MyID, ownership document matched to the cadastre, apartment video recorded {d}.",d_owner_no:"The owner has not been verified yet.",d_staff_txt:"Our staff visited on {d}. Checked by: {n}. Valid until {e}.",d_staff_no:"No staff visit yet — a visit is scheduled.",d_cl:"Staff checklist",d_not:"What stamps don't guarantee: neighbours, future repairs, or the owner's behaviour after move-in.",d_rev:"Tenant reviews",d_rev_e:"Reviews will appear after the first move-ins through Kalit.",d_map:"Neighbourhood sketch",d_area:"Area",d_floor:"Floor",d_type:"Building",d_added:"Listed",a_furn:"Furniture",a_ac:"Air conditioning",a_wash:"Washing machine",a_net:"Internet",a_park:"Parking",a_gen:"Stabiliser / generator in building",a_stud:"Students welcome",a_pets:"Pets allowed",t_new:"new build",t_old:"older building",n_metro:"{s} metro",n_uni:"{u}",n_shop:"Grocery",n_cafe:"Cafés within 500 m",n_park:"Park or square",n_clinic:"Clinic",n_school:"School / kindergarten",n_gym:"Gym",cl:["Address matches listing","Photos match the flat","Owner matches MyID","Doors and locks work","Windows shut tight","No leaks or mould","Wiring and sockets work","Gas stove works","Hot and cold water","Air conditioner works","Washing machine works","Furniture as pictured","Internet connected","Entrance and lift OK","Price matches listing"],bk_t:"Book a viewing",bk_date:"Date",bk_time:"Time",bk_note:"Note to owner",bk_send:"Send request",bk_done:"Request saved to your profile. In the demo it isn't sent to the owner.",rp_t:"Report this listing",rp:["Flat doesn't match photos","Asking for prepayment before viewing","Owner isn't the person listed","Other"],rp_send:"Send",rp_done:"Thanks! In the real version the stamp is removed until it's re-checked.",au_login:"Log in",au_reg:"Sign up",au_phone:"Phone number",au_name:"Name",au_role:"I want to",au_r:"Rent a flat",au_o:"Let my flat",au_get:"Get code",au_code:"SMS code",au_hint:"Demo: no SMS is sent, the code is 1234",au_ok:"Confirm",au_bad:"Wrong code",au_nf:"No account with this number — please sign up.",au_ex:"This number is already registered — please log in.",au_need:"Log in to continue",au_pbad:"Enter 9 digits after +998",au_nbad:"Enter your name",pr_t:"Profile",pr_favs:"Saved",pr_req:"Requests",pr_list:"My listings",pr_set:"Settings",pr_ef:"Nothing yet. Tap the heart on a flat.",pr_er:"No requests yet.",pr_el:"No listings.",se_name:"Name",se_lang:"Language",se_theme:"Theme",th_sys:"System",th_light:"Light",th_dark:"Dark",se_notif:"Notifications",no1:"New flats matching my priorities",no2:"Remind me about re-verification",se_save:"Save",se_out:"Log out",se_del:"Delete account",se_delq:"Delete your account and all data in this browser? This can't be undone.",yes:"Delete",cancel:"Cancel",saved:"Saved",ow_t:"List your flat",ow_s:["Apartment","Owner check","Staff visit"],ow_d:"District",ow_m:"Nearest metro",ow_r:"Rooms",ow_a:"Area, m²",ow_f:"Floor",ow_fs:"Floors in building",ow_p:"Price, $ per month",ow_u:"Utilities, $ approx.",ow_am:"Amenities",ow_ph:"Photos (up to 6)",ow_next:"Next",ow_back:"Back",ow_myid:"Confirm with MyID",ow_doc:"Ownership document",ow_vid:"Apartment video (up to 60 s)",ow_upl:"Upload",ow_ok:"Done",ow_n2:"Only Kalit staff see documents. In the demo, files never leave your browser.",ow_visit:"Preferred date for staff visit",ow_fin:"Publish",ow_done:"Listing published. Staff visit scheduled for {d}.",ow_prog:"Owner check: {n} of 3",ow_err:"Enter price and area",mine:"Yours",how_t:"How we verify apartments",how_s:"Two independent checks. Open any stamp to see exactly what was checked and when.",how_o_t:"Verified by owner",how_o_1:"Identity via MyID",how_o_2:"Ownership document from the cadastre",how_o_3:"Fresh dated video of the flat",how_s_t:"Verified by staff",how_s_1:"A Kalit staff member visits in person",how_s_2:"15-point checklist",how_s_3:"Re-checked every 90 days",how_r:"If someone reports a listing, its stamp is removed until it's checked again. Stamps don't guarantee neighbours, future repairs, or the owner's behaviour after move-in.",ob_t:"Letting a flat?",ob_s:"Flats with both stamps stand out in the catalogue and rank higher. The owner check takes a few minutes online.",ob_btn:"List your flat",ft_demo:"Kalit is a demo project for a startup tournament. Listings, staff and dates are examples.",ft_src:"Prices sit around Tashkent's median rent for November 2026:",close:"Close",t_fav:"Saved",t_unfav:"Removed from saved",t_hi:"Hello, {n}!",t_out:"Logged out",t_del:"Account deleted",dist:" district",days:"{n} days ago",today:"today",km:"km",m:"m",min:"min",wc_metro:"metro {v} min",wc_uni:"{u} — {v} km",wc_bud:"within budget",wc_over:"over budget",wc_shop:"grocery {v} m",wc_cafe:"{v} cafés nearby",wc_park:"park {v} m",wc_clinic:"clinic {v} m",wc_school:"school {v} m",wc_gym:"gym {v} m",hero_o:"Owner: MyID + document + video",hero_s2:"Staff: visit + 15 points",you:"You are here",exp:"expires",profile:"Profile"}
+};
+const DIST={chil:["Чиланзарский","Chilonzor","Chilanzar"],yun:["Юнусабадский","Yunusobod","Yunusabad"],mu:["Мирзо-Улугбекский","Mirzo Ulug‘bek","Mirzo Ulugbek"],mir:["Мирабадский","Mirobod","Mirabad"],yak:["Яккасарайский","Yakkasaroy","Yakkasaray"],shay:["Шайхантахурский","Shayxontohur","Shaykhantahur"],olm:["Алмазарский","Olmazor","Almazar"],yash:["Яшнабадский","Yashnobod","Yashnabad"],ser:["Сергелийский","Sergeli","Sergeli"],ucht:["Учтепинский","Uchtepa","Uchtepa"]};
+const LI={ru:0,uz:1,en:2};
+const M=[["Олмазор","Olmazor",41.2441,69.1965],["Чиланзар","Chilonzor",41.2733,69.2047],["Мирзо Улугбек","Mirzo Ulug‘bek",41.2826,69.2128],["Новза","Novza",41.2904,69.2246],["Миллий бог","Milliy bog‘",41.3021,69.2378],["Бунёдкор","Bunyodkor",41.3110,69.2430],["Пахтакор","Paxtakor",41.3148,69.2467],["Мустакиллик","Mustaqillik maydoni",41.3149,69.2577],["Амир Темур хиёбони","Amir Temur xiyoboni",41.3110,69.2797],["Хамид Олимжон","Hamid Olimjon",41.3184,69.2926],["Пушкин","Pushkin",41.3229,69.3017],["Буюк Ипак Йули","Buyuk Ipak Yo‘li",41.3283,69.3190],["Беруний","Beruniy",41.3449,69.2041],["Тинчлик","Tinchlik",41.3330,69.2190],["Чорсу","Chorsu",41.3263,69.2366],["Гафур Гулом","G‘afur G‘ulom",41.3201,69.2459],["Алишер Навои","Alisher Navoiy",41.3140,69.2580],["Узбекистон","O‘zbekiston",41.3052,69.2685],["Космонавтлар","Kosmonavtlar",41.3007,69.2813],["Ойбек","Oybek",41.2963,69.2802],["Тошкент","Toshkent",41.2924,69.2879],["Машинасозлар","Mashinasozlar",41.2927,69.3052],["Дустлик","Do‘stlik",41.2919,69.3263],["Абдулла Кодирий","Abdulla Qodiriy",41.3340,69.2825],["Юнус Ражабий","Yunus Rajabiy",41.3437,69.2864],["Шахристон","Shahriston",41.3555,69.2880],["Юнусобод","Yunusobod",41.3657,69.2880],["Сергели","Sergeli",41.2262,69.2196]];
+const U=[["tuit","ТУИТ","TATU","TUIT",41.3409,69.2860],["nuuz","НУУз","O‘zMU","NUUz",41.3497,69.2045],["wiut","Вестминстер (WIUT)","WIUT","WIUT",41.3062,69.2826],["inha","Инха","Inha","Inha",41.3385,69.3343],["ttpu","Туринский политех","TTPU","TTPU",41.3385,69.2212],["tsue","ТГЭУ","TDIU","TSUE",41.3168,69.2928],["tma","Мед. академия","TTA","TMA",41.3360,69.2105]];
+const STAFF=["Азиз К.","Мадина Р.","Тимур С.","Нилуфар А."];
+/* listings: id,d,lat,lon,rooms,area,floor,floors,price,util,new,feats[furn,ac,wash,net,park,gen,stud,pets],ownerDaysAgo,staffDaysAgo,near[shop,cafes,park,clinic,school,gym],addedDaysAgo */
+const RAW=[
+[1,"chil",41.2915,69.2230,1,38,4,9,420,35,0,[1,1,1,1,0,0,1,0],20,12,[120,9,350,600,300,700],3],
+[2,"chil",41.2745,69.2010,2,56,2,4,520,45,0,[1,1,1,1,0,0,1,1],9,null,[200,5,500,900,250,1200],2],
+[3,"yun",41.3650,69.2870,2,64,7,12,680,50,1,[1,1,1,1,1,0,0,0],30,21,[150,7,400,500,350,400],8],
+[4,"yun",41.3440,69.2880,1,42,3,9,560,40,1,[1,1,1,1,0,1,1,0],15,10,[90,11,700,450,500,300],1],
+[5,"mu",41.3365,69.3290,2,60,5,9,640,45,0,[1,1,1,1,0,0,1,0],25,18,[180,6,900,700,300,650],5],
+[6,"mu",41.3270,69.3200,3,82,6,9,820,60,0,[1,1,1,1,1,0,0,1],12,null,[250,8,600,800,200,900],4],
+[7,"mir",41.2975,69.2790,1,45,9,16,650,45,1,[1,1,1,1,1,1,0,0],40,33,[100,14,450,350,600,250],12],
+[8,"mir",41.2910,69.2890,2,58,2,4,560,45,0,[1,1,1,0,0,0,1,0],null,null,[300,6,800,900,400,1100],0],
+[9,"yak",41.2985,69.2650,3,90,4,7,950,70,1,[1,1,1,1,1,0,0,1],35,26,[200,10,300,400,350,500],9],
+[10,"shay",41.3180,69.2470,2,70,11,22,900,60,1,[1,1,1,1,1,1,0,0],28,14,[80,18,250,500,700,200],6],
+[11,"olm",41.3440,69.2060,1,34,2,5,380,30,0,[1,0,1,1,0,0,1,0],18,11,[150,4,600,700,300,1300],7],
+[12,"yash",41.2935,69.3070,2,55,3,9,500,40,0,[1,1,1,1,0,0,1,1],10,null,[220,5,700,1000,250,1000],2],
+[13,"ser",41.2290,69.2190,3,75,5,9,560,50,1,[1,1,1,1,1,0,0,1],22,15,[300,3,500,1200,300,1500],10],
+[14,"ucht",41.2950,69.1800,2,52,1,4,430,40,0,[1,0,1,1,0,0,1,1],26,19,[250,3,900,1100,200,1600],14],
+[15,"yun",41.3330,69.2830,4,120,8,12,1200,90,1,[1,1,1,1,1,1,0,1],45,30,[120,12,350,300,400,300],16],
+[16,"chil",41.2830,69.2130,1,30,6,12,390,30,1,[1,1,1,1,0,0,1,0],7,null,[110,6,550,800,450,900],1]
+];
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("kalit_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("kalit_"+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem("kalit_"+k)}catch(e){}}};
+const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hav=(a,b,c,d)=>{const r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const clamp=v=>Math.max(0,Math.min(1,v));
+const day=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d};
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+/* ---------- state ---------- */
+const initTheme=document.documentElement.getAttribute("data-theme");
+const S={lang:store.get("lang","ru"),theme:store.get("theme","system"),w:store.get("w",null),preset:store.get("preset","p_student"),uni:store.get("uni","tuit"),budget:store.get("budget",600),rooms:"any",f:{both:0,ac:0,furn:0,stud:0,pets:0},q:"",sort:"match",guestFavs:[],user:store.get("session",null)};
+const PRE={p_student:{price:3,metro:3,uni:3,shop:1,cafe:2,park:0,clinic:0,school:0,gym:1},p_family:{price:2,metro:1,uni:0,shop:3,cafe:0,park:3,clinic:2,school:3,gym:0},p_center:{price:1,metro:3,uni:0,shop:2,cafe:2,park:1,clinic:1,school:0,gym:2},p_econ:{price:3,metro:1,uni:0,shop:1,cafe:0,park:0,clinic:0,school:0,gym:0}};
+if(!S.w)S.w={...PRE[S.preset]||PRE.p_student};
+const KEYS=["price","metro","uni","shop","cafe","park","clinic","school","gym"];
+const users=()=>store.get("users",{});
+const saveUsers=u=>store.set("users",u);
+const me=()=>S.user?users()[S.user]:null;
+const t=(k,v)=>{let s=(T[S.lang]&&T[S.lang][k]);if(s===undefined)s=T.ru[k];if(s===undefined)s=k;if(v&&typeof s==="string")for(const x in v)s=s.split("{"+x+"}").join(v[x]);return s};
+const dname=d=>DIST[d][LI[S.lang]]+t("dist");
+const mname=i=>S.lang==="ru"?M[i][0]:M[i][1];
+const uname=u=>u[LI[S.lang]+1];
+const fmtD=d=>d.toLocaleDateString(S.lang==="uz"?"uz-Latn-UZ":S.lang==="en"?"en-GB":"ru-RU",{day:"numeric",month:"short"});
+/* ---------- listings ---------- */
+let L=RAW.map(r=>mk(r));
+function mk(r){
+ const [id,d,lat,lon,rooms,area,floor,floors,price,util,nw,f,od,sd,nr,add]=r;
+ let best=0,bd=1e9;M.forEach((s,i)=>{const k=hav(lat,lon,s[2],s[3]);if(k<bd){bd=k;best=i}});
+ return {id,d,lat,lon,rooms,area,floor,floors,price,util,nw,f:{furn:f[0],ac:f[1],wash:f[2],net:f[3],park:f[4],gen:f[5],stud:f[6],pets:f[7]},od,sd,near:{shop:nr[0],cafe:nr[1],park:nr[2],clinic:nr[3],school:nr[4],gym:nr[5]},add,metro:best,mwalk:Math.max(2,Math.round(bd*1.3/4.8*60)),staff:STAFF[id%STAFF.length],mine:r[16]||null,seed:id*7919};
+}
+const mineL=store.get("mylistings",[]);mineL.forEach(r=>L.push(mk(r)));
+const uniObj=()=>U.find(u=>u[0]===S.uni)||U[0];
+const uniKm=l=>{const u=uniObj();return hav(l.lat,l.lon,u[4],u[5])*1.3};
+function parts(l){
+ const tot=l.price+l.util,b=S.budget;
+ return {price:clamp(1-(tot-0.75*b)/(0.55*b)),metro:clamp(1-(l.mwalk-5)/20),uni:clamp(1-(uniKm(l)-0.8)/7.2),shop:clamp(1-(l.near.shop-100)/900),cafe:clamp(l.near.cafe/10),park:clamp(1-(l.near.park-200)/1600),clinic:clamp(1-(l.near.clinic-200)/1800),school:clamp(1-(l.near.school-150)/1250),gym:clamp(1-(l.near.gym-200)/1600)};
+}
+function score(l){const p=parts(l);let a=0,w=0;KEYS.forEach(k=>{a+=S.w[k]*p[k];w+=S.w[k]});return w?Math.round(a/w*100):50}
+function whyChips(l){
+ const p=parts(l),out=[];
+ const ranked=KEYS.filter(k=>S.w[k]>0).sort((a,b)=>S.w[b]*p[b]-S.w[a]*p[a]);
+ for(const k of ranked.slice(0,3)){
+  if(k==="price")out.push(p.price>=.6?[t("wc_bud"),0]:[t("wc_over"),1]);
+  if(k==="metro")out.push([t("wc_metro",{v:l.mwalk}),p.metro<.35]);
+  if(k==="uni")out.push([t("wc_uni",{u:uname(uniObj()),v:uniKm(l).toFixed(1).replace(".",S.lang==="en"?".":",")}),p.uni<.35]);
+  if(k==="shop")out.push([t("wc_shop",{v:l.near.shop}),p.shop<.35]);
+  if(k==="cafe")out.push([t("wc_cafe",{v:l.near.cafe}),p.cafe<.35]);
+  if(["park","clinic","school","gym"].includes(k))out.push([t("wc_"+k,{v:l.near[k]}),p[k]<.35]);
+ }
+ return out;
+}
+/* ---------- drawings ---------- */
+function rnd(s){return()=>(s=s*16807%2147483647)/2147483647}
+const PAL=[["#e9d8c4","#c7a27c","#5f8f8b"],["#dfe8ec","#b88a5a","#c0574a"],["#efe6d6","#a87b55","#3f6f9a"],["#e4ecdf","#9c7a58","#d08a2e"],["#f0dfdc","#8a6a4c","#2f7d6d"],["#e2e3ef","#b08d68","#7a5aa6"]];
+function room(seed,kind){
+ const R=rnd(seed+kind.length*31),p=PAL[Math.floor(R()*PAL.length)],wall=p[0],wood=p[1],acc=p[2];
+ const wx=40+R()*170,ww=110+R()*40,sky=R()>.5?"#9fd3f0":"#f6c890";
+ let s=`<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="w${seed}${kind}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${wall}"/><stop offset="1" stop-color="${wall}" stop-opacity=".82"/></linearGradient><linearGradient id="s${seed}${kind}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky}"/><stop offset="1" stop-color="#fff6e8"/></linearGradient></defs><rect width="400" height="250" fill="url(#w${seed}${kind})"/>`;
+ s+=`<rect x="${wx}" y="34" width="${ww}" height="98" rx="4" fill="url(#s${seed}${kind})" stroke="#fff" stroke-width="6"/><line x1="${wx+ww/2}" y1="34" x2="${wx+ww/2}" y2="132" stroke="#fff" stroke-width="5"/>`;
+ s+=`<path d="M${wx} 132 h${ww} v-14 h-18 v-16 h-8 v16 h-20 a14 14 0 0 0-28 0 h-14 v-24 h-6 v24 h-${Math.max(ww-112,10)}z" fill="#6f8fa6" opacity=".45"/>`;
+ s+=`<rect y="178" width="400" height="72" fill="${wood}"/>`;
+ for(let i=0;i<9;i++)s+=`<line x1="0" y1="${186+i*8}" x2="400" y2="${186+i*8}" stroke="#000" stroke-opacity=".07"/>`;
+ s+=`<rect y="174" width="400" height="6" fill="#fff" opacity=".6"/>`;
+ if(kind==="liv"){
+  const sx=230+R()*40;
+  s+=`<ellipse cx="${sx+50}" cy="222" rx="110" ry="14" fill="${acc}" opacity=".25"/><rect x="${sx}" y="142" width="130" height="44" rx="12" fill="${acc}"/><rect x="${sx-8}" y="160" width="20" height="38" rx="8" fill="${acc}"/><rect x="${sx+118}" y="160" width="20" height="38" rx="8" fill="${acc}"/><rect x="${sx+6}" y="170" width="118" height="22" rx="6" fill="#000" opacity=".12"/><rect x="${sx+18}" y="150" width="34" height="22" rx="6" fill="#fff" opacity=".55"/>`;
+  s+=`<rect x="60" y="196" width="80" height="8" rx="3" fill="#3b2f27" opacity=".7"/><rect x="66" y="204" width="5" height="16" fill="#3b2f27" opacity=".7"/><rect x="129" y="204" width="5" height="16" fill="#3b2f27" opacity=".7"/>`;
+ }else if(kind==="bed"){
+  const bx=180+R()*60;
+  s+=`<rect x="${bx}" y="128" width="16" height="70" rx="4" fill="#5b4636"/><rect x="${bx}" y="160" width="170" height="38" rx="8" fill="#fff"/><rect x="${bx+60}" y="156" width="112" height="42" rx="8" fill="${acc}"/><rect x="${bx+18}" y="148" width="40" height="18" rx="8" fill="#f3efe8"/><rect x="${bx-40}" y="166" width="30" height="32" rx="3" fill="#5b4636" opacity=".8"/><circle cx="${bx-25}" cy="150" r="10" fill="#ffd77a"/><rect x="${bx-26}" y="156" width="3" height="10" fill="#555"/>`;
+ }else{
+  s+=`<rect x="0" y="120" width="400" height="10" fill="#d9d4cc"/><rect x="0" y="130" width="400" height="58" fill="${acc}"/>`;
+  for(let i=0;i<5;i++)s+=`<rect x="${10+i*80}" y="138" width="70" height="44" rx="4" fill="#000" opacity=".1"/><rect x="${40+i*80}" y="156" width="10" height="3" rx="1.5" fill="#fff" opacity=".7"/>`;
+  s+=`<rect x="250" y="56" width="120" height="40" rx="4" fill="${acc}" opacity=".85"/><rect x="40" y="104" width="44" height="16" rx="3" fill="#333" opacity=".75"/><circle cx="52" cy="112" r="4" fill="#666"/><circle cx="72" cy="112" r="4" fill="#666"/><rect x="300" y="104" width="22" height="16" rx="4" fill="#fff"/>`;
+ }
+ const px=kind==="bed"?40:kind==="kit"?340:20+R()*20;
+ s+=`<rect x="${px}" y="${kind==="kit"?96:150}" width="26" height="${kind==="kit"?24:30}" rx="4" fill="#c7643e"/><path d="M${px+13} ${kind==="kit"?96:150} q-22 -26 -8 -44 q8 18 8 44 q2 -30 18 -40 q-2 26 -18 40" fill="#3f8a4f"/>`;
+ return s+`</svg>`;
+}
+const icoOwn=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z" fill="currentColor"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const icoStaff=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><circle cx="12" cy="12" r="7.4" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="2 1.6"/><path d="M8 12.2l2.7 2.7L16.2 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const icoPend=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+const heart=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-9.6-9.3C.8 8 3.2 4 7 4c2.1 0 3.6 1.1 5 3 1.4-1.9 2.9-3 5-3 3.8 0 6.2 4 4.6 7.7C19.5 16.4 12 21 12 21z"/></svg>`;
+function bigStamp(color,own){
+ return own?`<path d="M60 8l42 15v32c0 28-18 48-42 58C36 103 18 83 18 55V23z" fill="${color}"/><path d="M60 22l30 10v23c0 20-12 35-30 43-18-8-30-23-30-43V32z" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><circle cx="60" cy="50" r="11" fill="#fff"/><path d="M40 82c3-12 11-18 20-18s17 6 20 18" fill="#fff"/>`
+ :`<circle cx="60" cy="60" r="52" fill="${color}"/><circle cx="60" cy="60" r="42" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/><circle cx="60" cy="60" r="30" fill="#fff" opacity=".18"/><path d="M42 61l12 12 25-27" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+/* ---------- favorites ---------- */
+const favs=()=>{const u=me();return u?u.favs:S.guestFavs};
+function toggleFav(id,btn){
+ const u=users(),cur=S.user?u[S.user]:null,arr=cur?cur.favs:S.guestFavs,i=arr.indexOf(id);
+ if(i>=0)arr.splice(i,1);else arr.push(id);
+ if(cur)saveUsers(u);
+ toast(i>=0?t("t_unfav"):t("t_fav"));
+ if(btn){btn.setAttribute("aria-pressed",i<0);btn.classList.remove("pop");void btn.offsetWidth;if(i<0)btn.classList.add("pop")}
+}
+/* ---------- rendering ---------- */
+function badges(l,full,anim){
+ const a=anim?" stamp":"";let s="";
+ if(l.od!=null)s+=`<span class="bdg o${a}">${icoOwn}${full?t("b_owner_f"):t("b_owner")}</span>`;
+ if(l.sd!=null)s+=`<span class="bdg s${a}" style="animation-delay:.08s">${icoStaff}${full?t("b_staff_f"):t("b_staff")}</span>`;
+ if(l.od==null&&l.sd==null)s+=`<span class="bdg p">${icoPend}${t("b_pending")}</span>`;
+ return s;
+}
+function filtered(){
+ const q=S.q.trim().toLowerCase();
+ return L.filter(l=>{
+  if(S.rooms!=="any"&&(S.rooms==="4"?l.rooms<4:l.rooms!=+S.rooms))return false;
+  if(S.f.both&&!(l.od!=null&&l.sd!=null))return false;
+  if(S.f.ac&&!l.f.ac)return false;if(S.f.furn&&!l.f.furn)return false;if(S.f.stud&&!l.f.stud)return false;if(S.f.pets&&!l.f.pets)return false;
+  if(q){const hay=[...DIST[l.d],M[l.metro][0],M[l.metro][1]].join(" ").toLowerCase();const uh=U.map(u=>u.slice(1,4).join(" ")).join(" ").toLowerCase();
+   if(!hay.includes(q)){const uu=U.find(u=>u.slice(1,4).join(" ").toLowerCase().includes(q));if(uu&&uh){if(hav(l.lat,l.lon,uu[4],uu[5])>3.5)return false}else return false}}
+  return true;
+ }).map(l=>({l,s:score(l)})).sort((a,b)=>S.sort==="match"?b.s-a.s||a.l.price-b.l.price:S.sort==="up"?(a.l.price+a.l.util)-(b.l.price+b.l.util):S.sort==="down"?(b.l.price+b.l.util)-(a.l.price+a.l.util):a.l.add-b.l.add);
+}
+let first=true;
+function renderGrid(){
+ const g=$("#grid"),old={};
+ if(!RM)g.querySelectorAll(".card[data-id]").forEach(c=>old[c.dataset.id]=c.getBoundingClientRect());
+ const res=filtered(),fv=favs();
+ $("#bar").innerHTML=`<h2>${esc(t("found",{n:res.length}))}</h2><span class="sp"></span><label class="sr" for="sortSel">Sort</label><select id="sortSel">${["match","up","down","new"].map(k=>`<option value="${k}" ${S.sort===k?"selected":""}>${t({match:"s_match",up:"s_up",down:"s_down",new:"s_new"}[k])}</option>`).join("")}</select>`;
+ $("#sortSel").onchange=e=>{S.sort=e.target.value;renderGrid()};
+ if(!res.length){g.innerHTML=`<div class="empty"><svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="38" cy="38" r="24" fill="none" stroke="var(--brand)" stroke-width="6"/><path d="M56 56l20 20" stroke="var(--brand)" stroke-width="8" stroke-linecap="round"/></svg><h3>${t("empty_t")}</h3><p class="muted">${t("empty_s")}</p></div>`;return}
+ g.innerHTML=res.map(({l,s})=>`<article class="card" data-id="${l.id}" tabindex="0" aria-label="${esc(t("title",{r:l.rooms})+", "+dname(l.d))}">
+  <div class="ph">${room(l.seed,"liv")}<button class="fav" data-fav="${l.id}" aria-label="${t("d_fav")}" aria-pressed="${fv.includes(l.id)}">${heart}</button>${l.mine?`<span class="mine">${t("mine")}</span>`:""}<div class="ring" style="--v:${s}" title="${t("match")}"><b>${s}%</b></div></div>
+  <div class="cb"><div class="badges">${badges(l,0,first)}</div>
+  <div class="price"><b>$${l.price}</b><span>${t("pm")} · ${t("total",{v:"$"+(l.price+l.util)})}</span></div>
+  <div class="ttl">${esc(t("title",{r:l.rooms}))}, ${l.area} м²</div>
+  <div class="meta">${esc(dname(l.d))} · ${esc(t("walk",{m:l.mwalk,s:mname(l.metro)}))}</div>
+  <div class="why">${whyChips(l).map(([x,b])=>`<span class="${b?"bad":""}">${esc(x)}</span>`).join("")}</div></div></article>`).join("");
+ first=false;
+ if(!RM)g.querySelectorAll(".card").forEach(c=>{const o=old[c.dataset.id];if(!o)return;const n=c.getBoundingClientRect(),dx=o.left-n.left,dy=o.top-n.top;if(dx||dy)c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:340,easing:"cubic-bezier(.2,.7,.2,1)"})});
+}
+function renderStats(){
+ const ones=L.filter(l=>l.rooms===1).map(l=>l.price).sort((a,b)=>a-b),med=ones.length?ones[Math.floor((ones.length-1)/2)]:0;
+ $("#stats").innerHTML=[[L.length,t("st_total")],[L.filter(l=>l.od!=null&&l.sd!=null).length,t("st_both")],["$"+med,t("st_med")]].map(([v,k])=>`<div class="stat"><b>${v}</b><span>${esc(k)}</span></div>`).join("");
+ $("#heroStamps").innerHTML=`<span class="bdg o">${icoOwn}${esc(t("hero_o"))}</span><span class="bdg s">${icoStaff}${esc(t("hero_s2"))}</span>`;
+}
+function renderSide(){
+ $("#presets").innerHTML=Object.keys(PRE).map(k=>`<button class="chip" data-pre="${k}" aria-pressed="${S.preset===k}">${t(k)}</button>`).join("");
+ $("#prio").innerHTML=KEYS.map(k=>`<div class="pr"><label for="w_${k}">${t("k_"+k)}</label><output id="o_${k}">${t("lv")[S.w[k]]}</output><input type="range" id="w_${k}" data-k="${k}" min="0" max="3" step="1" value="${S.w[k]}" style="--p:${S.w[k]/3*100}%"></div>`).join("");
+ $("#uniSel").innerHTML=U.map(u=>`<option value="${u[0]}" ${S.uni===u[0]?"selected":""}>${esc(uname(u))}</option>`).join("");
+ $("#roomsSeg").innerHTML=["any","1","2","3","4"].map(r=>`<button class="chip" data-room="${r}" aria-pressed="${S.rooms===r}">${r==="any"?t("any"):r==="4"?"4+":r}</button>`).join("");
+ const b=$("#budget");b.value=S.budget;b.style.setProperty("--p",(S.budget-250)/12.5+"%");$("#budgetOut").textContent="$"+S.budget;
+ ["both","ac","furn","stud","pets"].forEach(k=>$("#f"+k[0].toUpperCase()+k.slice(1)).checked=!!S.f[k]);
+}
+function applyI18n(){
+ document.documentElement.lang=S.lang==="uz"?"uz":S.lang;
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll("[data-ip]").forEach(e=>e.placeholder=t(e.dataset.ip));
+ $("#langSel").value=S.lang;
+}
+function renderAuth(){
+ const u=me();
+ $("#authSlot").innerHTML=u?`<button class="avatar" id="avBtn" aria-label="${t("profile")}">${esc((u.name||"?").trim()[0]||"?").toUpperCase()}</button>`:`<button class="btn pri" id="loginBtn">${t("login")}</button>`;
+ if(u)$("#avBtn").onclick=()=>openProfile("favs");else $("#loginBtn").onclick=()=>openAuth("login");
+}
+function renderAll(){applyI18n();renderStats();renderSide();renderAuth();renderGrid()}
+/* ---------- theme ---------- */
+function applyTheme(){
+ const r=document.documentElement;
+ if(S.theme==="system"){if(initTheme)r.setAttribute("data-theme",initTheme);else r.removeAttribute("data-theme")}else r.setAttribute("data-theme",S.theme);
+}
+$("#themeBtn").onclick=()=>{
+ const cur=S.theme==="system"?(matchMedia("(prefers-color-scheme: dark)").matches||initTheme==="dark"?"dark":"light"):S.theme;
+ S.theme=cur==="dark"?"light":"dark";store.set("theme",S.theme);applyTheme();
+};
+/* ---------- toast & modal ---------- */
+let tt;function toast(m){document.querySelectorAll(".toast").forEach(x=>x.remove());const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=m;document.body.appendChild(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),2600)}
+let lastFocus=null;
+function openM(html,sm){const ov=sm?$("#ov2"):$("#ov"),md=sm?$("#mdl2"):$("#mdl");if(!sm)lastFocus=document.activeElement;md.innerHTML=html;ov.classList.add("on");document.body.style.overflow="hidden";setTimeout(()=>{const f=md.querySelector("[data-close]");f&&f.focus()},30);return md}
+function closeM(sm){const ov=sm?$("#ov2"):$("#ov");ov.classList.remove("on");if(!$("#ov").classList.contains("on")&&!$("#ov2").classList.contains("on"))document.body.style.overflow="";if(!sm){if(location.hash.startsWith("#listing-"))history.replaceState(null,"",location.pathname+location.search+"#catalog");lastFocus&&lastFocus.focus&&lastFocus.focus()}}
+const mh=(title,sm)=>`<div class="mh"><h2>${esc(title)}</h2><button class="icon-btn" data-close="${sm?2:1}" aria-label="${t("close")}"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" fill="none"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
+["#ov","#ov2"].forEach((id,i)=>{$(id).addEventListener("click",e=>{if(e.target===$(id)||e.target.closest("[data-close]"))closeM(i===1)})});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#ov2").classList.contains("on"))closeM(true);else if($("#ov").classList.contains("on"))closeM(false)}});
+function confirmBox(q,yes,cb){const m=openM(mh(t("se_del"),1)+`<div class="mb"><p>${esc(q)}</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" data-close="2">${t("cancel")}</button><button class="btn pri" id="cfYes" style="background:var(--warn);border-color:var(--warn)">${esc(yes)}</button></div></div>`,1);m.querySelector("#cfYes").onclick=()=>{closeM(true);cb()}}
+/* ---------- detail ---------- */
+function openDetail(id){
+ const l=L.find(x=>x.id==id);if(!l)return;
+ history.replaceState(null,"","#listing-"+l.id);
+ const s=score(l),p=parts(l),fv=favs().includes(l.id),u=uniObj();
+ const odD=l.od!=null?day(-l.od):null,sdD=l.sd!=null?day(-l.sd):null;
+ const near=[["n_metro",l.mwalk+" "+t("min"),{s:mname(l.metro)}],["n_uni",uniKm(l).toFixed(1)+" "+t("km"),{u:uname(u)}],["n_shop",l.near.shop+" "+t("m")],["n_cafe",String(l.near.cafe)],["n_park",l.near.park+" "+t("m")],["n_clinic",l.near.clinic+" "+t("m")],["n_school",l.near.school+" "+t("m")],["n_gym",l.near.gym+" "+t("m")]];
+ const am=["furn","ac","wash","net","park","gen","stud","pets"];
+ const md=openM(mh(t("title",{r:l.rooms})+", "+dname(l.d))+`<div class="mb">
+  <div class="galw"><div class="gal" id="gal">${["liv","bed","kit"].map(k=>`<div>${room(l.seed,k)}</div>`).join("")}</div><button class="nv l" data-g="-1" aria-label="${t("prev")}">‹</button><button class="nv r" data-g="1" aria-label="${t("next")}">›</button><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div></div>
+  <div class="badges">${badges(l,1,1)}</div>
+  <div class="kv"><div><span>${t("d_rent")}</span><b>$${l.price}</b></div><div><span>${t("d_util")}</span><b>~$${l.util}</b></div><div><span>${t("d_tot")}</span><b>~$${l.price+l.util}</b></div><div><span>${t("d_area")}</span><b>${l.area} м²</b></div><div><span>${t("d_floor")}</span><b>${l.floor}/${l.floors}</b></div><div><span>${t("d_type")}</span><b>${t(l.nw?"t_new":"t_old")}</b></div><div><span>${t("d_added")}</span><b>${l.add?t("days",{n:l.add}):t("today")}</b></div></div>
+  <div class="sec"><h3>${t("d_ver")}</h3><div class="vb">
+   <details ${l.od!=null?"open":""}><summary><span class="bi" style="color:${l.od!=null?"var(--own)":"var(--mute)"}">${l.od!=null?icoOwn:icoPend}</span><span>${t("b_owner_f")}<small>${l.od!=null?fmtD(odD):t("b_pending")}</small></span></summary><div class="in">${l.od!=null?esc(t("d_owner_txt",{d:fmtD(odD)})):esc(t("d_owner_no"))}</div></details>
+   <details><summary><span class="bi" style="color:${l.sd!=null?"var(--staff)":"var(--mute)"}">${l.sd!=null?icoStaff:icoPend}</span><span>${t("b_staff_f")}<small>${l.sd!=null?fmtD(sdD)+" · "+t("exp")+" "+fmtD(day(90-l.sd)):t("b_pending")}</small></span></summary><div class="in">${l.sd!=null?esc(t("d_staff_txt",{d:fmtD(sdD),n:l.staff,e:fmtD(day(90-l.sd))}))+`<div style="margin-top:10px;font-weight:700">${t("d_cl")}</div><ul class="cl">${t("cl").map((c,i)=>(!l.f.ac&&i===9)||(!l.f.net&&i===12)?"":`<li>${esc(c)}</li>`).join("")}</ul>`:esc(t("d_staff_no"))}</div></details>
+  </div><p class="muted" style="font-size:14px;margin:8px 0 0">${t("d_not")}</p></div>
+  <div class="sec"><h3>${t("d_match",{v:s})}</h3><div class="rows">${KEYS.map(k=>`<div class="row ${S.w[k]?"":"off"}"><span>${t("k_"+k)}</span><span class="tr"><i style="width:${Math.round(p[k]*100)}%"></i></span><b>${Math.round(p[k]*100)}%</b></div>`).join("")}</div></div>
+  <div class="sec"><h3>${t("d_near")}</h3><div class="kv">${near.map(([k,v,o])=>`<div><span>${esc(t(k,o))}</span><b>${esc(v)}</b></div>`).join("")}</div></div>
+  <div class="sec"><h3>${t("d_map")}</h3><div class="mapfig" id="mapfig"><svg id="mapsvg"></svg></div><div class="legend"></div></div>
+  <div class="sec"><h3>${t("d_amen")}</h3><div class="pills">${am.map(k=>`<span class="${l.f[k]?"":"no"}">${t("a_"+k)}</span>`).join("")}</div></div>
+  <div class="sec"><h3>${t("d_rev")}</h3><p class="muted" style="margin:0">${t("d_rev_e")}</p></div>
+ </div><div class="acts"><button class="btn pri" id="bookBtn">${t("d_book")}</button><button class="btn" id="dFav" aria-pressed="${fv}">${fv?t("d_faved"):t("d_fav")}</button><button class="btn ghost" id="repBtn">${t("d_report")}</button></div>`);
+ const gal=md.querySelector("#gal"),dots=md.querySelectorAll("#dots i");
+ const go=d=>{const w=gal.clientWidth,i=Math.round(gal.scrollLeft/w)+d;gal.scrollTo({left:Math.max(0,Math.min(2,i))*w,behavior:RM?"auto":"smooth"})};
+ md.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>go(+b.dataset.g));
+ gal.addEventListener("scroll",()=>{const i=Math.round(gal.scrollLeft/gal.clientWidth);dots.forEach((d,j)=>d.classList.toggle("on",i===j))});
+ gal.tabIndex=0;gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1)});
+ md.querySelector("#dFav").onclick=e=>{toggleFav(l.id);const on=favs().includes(l.id);e.target.textContent=on?t("d_faved"):t("d_fav");e.target.setAttribute("aria-pressed",on);renderGrid()};
+ md.querySelector("#bookBtn").onclick=()=>needAuth(()=>openBook(l));
+ md.querySelector("#repBtn").onclick=()=>openReport(l);
+ drawMap(l);
+}
+function drawMap(l){
+ const box=$("#mapfig"),svg=$("#mapsvg");if(!box)return;
+ const u=uniObj(),pts=[];
+ const proj=(lat,lon)=>[(lon-l.lon)*84,(l.lat-lat)*111];
+ const m=M[l.metro];pts.push({xy:proj(m[2],m[3]),c:"var(--brand)",lab:"Ⓜ "+mname(l.metro),r:7});
+ pts.push({xy:proj(u[4],u[5]),c:"var(--gold)",lab:uname(u),r:7});
+ const ang={shop:.6,park:2.3,clinic:3.6,school:4.7,gym:5.6};
+ Object.keys(ang).forEach(k=>{const d=l.near[k]/1000;pts.push({xy:[Math.cos(ang[k])*d,Math.sin(ang[k])*d],c:"var(--mute)",lab:t("k_"+k),r:5})});
+ const draw=()=>{const W=box.clientWidth,H=box.clientHeight;if(!W)return;
+  let mx=.6;pts.forEach(p=>mx=Math.max(mx,Math.abs(p.xy[0])/(W/H),Math.abs(p.xy[1])));
+  const far=pts.filter(p=>Math.hypot(p.xy[0],p.xy[1])>4);const cap=far.length?Math.max(1.6,...pts.filter(p=>Math.hypot(...p.xy)<=4).map(p=>Math.max(Math.abs(p.xy[0])/(W/H),Math.abs(p.xy[1])))):mx;
+  const sc=(H/2-34)/Math.min(mx,cap),cx=W/2,cy=H/2;
+  let s="";[.5,1,2].forEach(r=>{if(r*sc<Math.max(W,H))s+=`<circle cx="${cx}" cy="${cy}" r="${r*sc}" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/><text x="${cx+4}" y="${cy-r*sc-4}" style="font-size:11px;fill:var(--mute)">${r} ${t("km")}</text>`});
+  const done=[];
+  pts.forEach((p,i)=>{let x=cx+p.xy[0]*sc,y=cy+p.xy[1]*sc;
+   let dx=x-cx,dy=y-cy,dd=Math.hypot(dx,dy);if(dd<34){if(dd<1){dx=1;dy=0;dd=1}x=cx+dx/dd*34;y=cy+dy/dd*34}
+   for(let k=0;k<12&&done.some(q=>Math.hypot(q[0]-x,q[1]-y)<24);k++){const a=Math.atan2(y-cy,x-cx)+.35;const r=Math.hypot(x-cx,y-cy)+4;x=cx+Math.cos(a)*r;y=cy+Math.sin(a)*r}
+   x=Math.max(14,Math.min(W-14,x));y=Math.max(14,Math.min(H-14,y));done.push([x,y]);
+   s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${p.c}" stroke-opacity=".4" stroke-width="2"/><circle cx="${x}" cy="${y}" r="11" fill="${p.c}" stroke="var(--panel)" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" style="fill:#fff;stroke:none;font-size:11px;font-weight:800">${i+1}</text>`});
+  const lg=box.nextElementSibling;if(lg)lg.innerHTML=`<span><i style="background:var(--ink)">⌂</i>${esc(t("you"))}</span>`+pts.map((p,i)=>`<span><i style="background:${p.c}">${i+1}</i>${esc(p.lab)}</span>`).join("");  s+=`<circle cx="${cx}" cy="${cy}" r="12" fill="var(--ink)"/><path d="M${cx-6} ${cy+1}l6-6 6 6v6h-12z" fill="var(--bg)"/>`;
+  svg.innerHTML=s};
+ draw();const ro=new ResizeObserver(draw);ro.observe(box);
+}
+/* ---------- auth ---------- */
+let pending=null;
+function needAuth(cb){if(me())cb();else{pending=cb;openAuth("login",t("au_need"))}}
+function openAuth(mode,msg){
+ const isReg=mode==="reg";
+ const md=openM(mh(isReg?t("au_reg"):t("au_login"),1)+`<div class="mb">
+  ${msg?`<p class="muted" style="margin:0">${esc(msg)}</p>`:""}
+  <div class="tabs"><button class="chip" data-mode="login" aria-pressed="${!isReg}">${t("au_login")}</button><button class="chip" data-mode="reg" aria-pressed="${isReg}">${t("au_reg")}</button></div>
+  <form id="authF" class="mb" style="padding:0">
+   <label class="f">${t("au_phone")}<div style="display:flex;gap:6px;align-items:center"><span style="font-weight:700">+998</span><input id="auPhone" type="tel" inputmode="numeric" maxlength="12" placeholder="90 123 45 67" autocomplete="tel"></div></label>
+   ${isReg?`<label class="f">${t("au_name")}<input id="auName" type="text" autocomplete="given-name"></label><fieldset style="border:0;padding:0;margin:0;display:grid;gap:4px"><legend style="font-weight:600;font-size:14px;margin-bottom:4px">${t("au_role")}</legend><label class="chk"><input type="radio" name="role" value="r" checked>${t("au_r")}</label><label class="chk"><input type="radio" name="role" value="o">${t("au_o")}</label></fieldset>`:""}
+   <div id="codeBox" hidden><label class="f">${t("au_code")}<input id="auCode" type="text" inputmode="numeric" maxlength="4" autocomplete="one-time-code"></label><p class="code-hint">${t("au_hint")}</p></div>
+   <p class="err" id="auErr"></p>
+   <button class="btn pri" id="auGo" type="submit">${t("au_get")}</button>
+  </form></div>`,1);
+ md.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>openAuth(b.dataset.mode,msg));
+ let stage=1;
+ md.querySelector("#authF").onsubmit=e=>{e.preventDefault();
+  const ph=md.querySelector("#auPhone").value.replace(/\D/g,""),err=md.querySelector("#auErr"),us=users();
+  if(stage===1){
+   if(ph.length!==9){err.textContent=t("au_pbad");return}
+   if(isReg){const nm=md.querySelector("#auName").value.trim();if(!nm){err.textContent=t("au_nbad");return}if(us[ph]){err.textContent=t("au_ex");return}}
+   else if(!us[ph]){err.textContent=t("au_nf");return}
+   err.textContent="";stage=2;md.querySelector("#codeBox").hidden=false;md.querySelector("#auGo").textContent=t("au_ok");md.querySelector("#auCode").focus();return;
+  }
+  if(md.querySelector("#auCode").value!=="1234"){err.textContent=t("au_bad");return}
+  if(isReg){us[ph]={name:md.querySelector("#auName").value.trim(),role:(md.querySelector("input[name=role]:checked")||{}).value||"r",favs:[...S.guestFavs],req:[],notif:{a:1,b:1}};}
+  else{S.guestFavs.forEach(f=>{if(!us[ph].favs.includes(f))us[ph].favs.push(f)})}
+  saveUsers(us);S.user=ph;store.set("session",ph);S.guestFavs=[];
+  closeM(true);renderAuth();renderGrid();toast(t("t_hi",{n:us[ph].name}));
+  if(pending){const p=pending;pending=null;p()}
+ };
+}
+/* ---------- booking / report ---------- */
+function openBook(l){
+ const md=openM(mh(t("bk_t"),1)+`<form class="mb" id="bkF"><p style="margin:0;font-weight:600">${esc(t("title",{r:l.rooms})+", "+dname(l.d))} · $${l.price}</p><div class="g2"><label class="f">${t("bk_date")}<input type="date" id="bkD" min="${ymd(day(1))}" value="${ymd(day(2))}" required></label><label class="f">${t("bk_time")}<select id="bkT">${["10:00","12:00","15:00","17:00","19:00"].map(x=>`<option>${x}</option>`).join("")}</select></label></div><label class="f">${t("bk_note")}<textarea id="bkN" maxlength="300"></textarea></label><button class="btn pri" type="submit">${t("bk_send")}</button></form>`,1);
+ md.querySelector("#bkF").onsubmit=e=>{e.preventDefault();const us=users(),u=us[S.user];u.req.push({id:l.id,date:md.querySelector("#bkD").value,time:md.querySelector("#bkT").value,note:md.querySelector("#bkN").value.slice(0,300)});saveUsers(us);closeM(true);toast(t("bk_done"))};
+}
+function openReport(l){
+ const md=openM(mh(t("rp_t"),1)+`<form class="mb" id="rpF">${t("rp").map((r,i)=>`<label class="chk"><input type="radio" name="rp" value="${i}" ${i?"":"checked"}>${esc(r)}</label>`).join("")}<textarea aria-label="${t("rp")[3]}" maxlength="300"></textarea><button class="btn pri" type="submit">${t("rp_send")}</button></form>`,1);
+ md.querySelector("#rpF").onsubmit=e=>{e.preventDefault();closeM(true);toast(t("rp_done"))};
+}
+/* ---------- profile ---------- */
+function liRow(l,extra){return `<div class="li"><div class="t">${room(l.seed,"liv")}</div><div class="x"><b>${esc(t("title",{r:l.rooms}))} · $${l.price}</b><br><span class="muted">${esc(dname(l.d))}${extra?" · "+esc(extra):""}</span></div><button class="btn" data-open="${l.id}">›</button></div>`}
+function openProfile(tab){
+ const u=me();if(!u)return openAuth("login");
+ const tabs=["favs","req","list","set"];
+ let body="";
+ if(tab==="favs"){const ls=u.favs.map(id=>L.find(l=>l.id===id)).filter(Boolean);body=ls.length?ls.map(l=>liRow(l)).join(""):`<p class="muted">${t("pr_ef")}</p>`}
+ if(tab==="req"){body=u.req.length?u.req.map(r=>{const l=L.find(x=>x.id===r.id);return l?liRow(l,r.date+" "+r.time):""}).join(""):`<p class="muted">${t("pr_er")}</p>`}
+ if(tab==="list"){const ls=L.filter(l=>l.mine===S.user);body=(ls.length?ls.map(l=>liRow(l,l.sd==null?t("b_pending")+" ("+t("b_staff")+")":"")).join(""):`<p class="muted">${t("pr_el")}</p>`)+`<button class="btn pri" id="prAdd">${t("ow_t")}</button>`}
+ if(tab==="set"){body=`<form id="setF" class="mb" style="padding:0"><label class="f">${t("se_name")}<input id="seName" type="text" value="${esc(u.name)}"></label><div class="g2"><label class="f">${t("se_lang")}<select id="seLang"><option value="ru">Русский</option><option value="uz">O‘zbekcha</option><option value="en">English</option></select></label><label class="f">${t("se_theme")}<select id="seTheme"><option value="system">${t("th_sys")}</option><option value="light">${t("th_light")}</option><option value="dark">${t("th_dark")}</option></select></label></div><fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:14px;margin-bottom:4px">${t("se_notif")}</legend><label class="chk"><input type="checkbox" id="seN1" ${u.notif.a?"checked":""}>${t("no1")}</label><label class="chk"><input type="checkbox" id="seN2" ${u.notif.b?"checked":""}>${t("no2")}</label></fieldset><p class="muted" style="margin:0;font-size:14px">+998 ${esc(S.user)}</p><button class="btn pri" type="submit">${t("se_save")}</button><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="seOut">${t("se_out")}</button><button class="btn ghost" type="button" id="seDel" style="color:var(--warn)">${t("se_del")}</button></div></form>`}
+ const md=openM(mh(u.name)+`<div class="mb"><div class="tabs">${tabs.map(k=>`<button class="chip" data-tab="${k}" aria-pressed="${tab===k}">${t({favs:"pr_favs",req:"pr_req",list:"pr_list",set:"pr_set"}[k])}</button>`).join("")}</div><div style="display:grid;gap:10px">${body}</div></div>`);
+ md.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>openProfile(b.dataset.tab));
+ md.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openDetail(b.dataset.open));
+ const add=md.querySelector("#prAdd");if(add)add.onclick=()=>openOwner();
+ const f=md.querySelector("#setF");
+ if(f){md.querySelector("#seLang").value=S.lang;md.querySelector("#seTheme").value=S.theme;
+  f.onsubmit=e=>{e.preventDefault();const us=users(),x=us[S.user];x.name=md.querySelector("#seName").value.trim()||x.name;x.notif={a:md.querySelector("#seN1").checked?1:0,b:md.querySelector("#seN2").checked?1:0};saveUsers(us);S.lang=md.querySelector("#seLang").value;S.theme=md.querySelector("#seTheme").value;store.set("lang",S.lang);store.set("theme",S.theme);applyTheme();renderAll();openProfile("set");toast(t("saved"))};
+  md.querySelector("#seOut").onclick=()=>{S.user=null;store.del("session");closeM();renderAuth();renderGrid();toast(t("t_out"))};
+  md.querySelector("#seDel").onclick=()=>confirmBox(t("se_delq"),t("yes"),()=>{const us=users();delete us[S.user];saveUsers(us);store.set("mylistings",store.get("mylistings",[]).filter(r=>r[16]!==S.user));L=L.filter(l=>l.mine!==S.user);S.user=null;store.del("session");closeM();renderAll();toast(t("t_del"))});
+ }
+}
+/* ---------- owner flow ---------- */
+function openOwner(){needAuth(()=>ownerStep(1,{d:"chil",m:1,r:1,a:"",fl:3,fs:9,p:"",u:40,am:{furn:1,ac:1,wash:1,net:1,park:0,gen:0,stud:1,pets:0},ph:[],myid:0,doc:0,vid:0,visit:ymd(day(3))}))}
+function ownerStep(n,o){
+ const prog=(o.myid?1:0)+(o.doc?1:0)+(o.vid?1:0);
+ let body="";
+ if(n===1)body=`<div class="g2"><label class="f">${t("ow_d")}<select id="oD">${Object.keys(DIST).map(k=>`<option value="${k}" ${o.d===k?"selected":""}>${esc(dname(k))}</option>`).join("")}</select></label><label class="f">${t("ow_m")}<select id="oM">${M.map((s,i)=>`<option value="${i}" ${o.m==i?"selected":""}>${esc(mname(i))}</option>`).join("")}</select></label></div>
+  <div class="g3"><label class="f">${t("ow_r")}<select id="oR">${[1,2,3,4,5].map(r=>`<option ${o.r==r?"selected":""}>${r}</option>`).join("")}</select></label><label class="f">${t("ow_a")}<input id="oA" type="number" min="12" max="400" value="${esc(o.a)}"></label><label class="f">${t("ow_f")}<input id="oF" type="number" min="1" max="60" value="${o.fl}"></label><label class="f">${t("ow_fs")}<input id="oFs" type="number" min="1" max="60" value="${o.fs}"></label><label class="f">${t("ow_p")}<input id="oP" type="number" min="50" max="10000" value="${esc(o.p)}"></label><label class="f">${t("ow_u")}<input id="oU" type="number" min="0" max="1000" value="${o.u}"></label></div>
+  <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;font-size:14px;margin-bottom:4px">${t("ow_am")}</legend><div class="g2">${Object.keys(o.am).map(k=>`<label class="chk"><input type="checkbox" data-am="${k}" ${o.am[k]?"checked":""}>${t("a_"+k)}</label>`).join("")}</div></fieldset>
+  <label class="f">${t("ow_ph")}<input id="oPh" type="file" accept="image/*" multiple></label><div class="thumbs" id="thumbs">${o.ph.map(u=>`<img src="${u}" alt="">`).join("")}</div><p class="err" id="oErr"></p>`;
+ if(n===2)body=`<p style="margin:0;font-weight:700">${t("ow_prog",{n:prog})}</p>
+  <div class="ck ${o.myid?"done":""}"><span>${t("ow_myid")}</span>${o.myid?`<span class="st">✓ ${t("ow_ok")}</span>`:`<button class="btn pri" id="oMy" type="button">MyID</button>`}</div>
+  <div class="ck ${o.doc?"done":""}"><span>${t("ow_doc")}</span>${o.doc?`<span class="st">✓ ${t("ow_ok")}</span>`:`<label class="btn">${t("ow_upl")}<input type="file" id="oDoc" accept="image/*,.pdf" hidden></label>`}</div>
+  <div class="ck ${o.vid?"done":""}"><span>${t("ow_vid")}</span>${o.vid?`<span class="st">✓ ${t("ow_ok")}</span>`:`<label class="btn">${t("ow_upl")}<input type="file" id="oVid" accept="video/*" hidden></label>`}</div>
+  <p class="muted" style="margin:0;font-size:14px">${t("ow_n2")}</p>`;
+ if(n===3)body=`<label class="f">${t("ow_visit")}<input type="date" id="oVis" min="${ymd(day(1))}" value="${o.visit}"></label><div class="badges">${prog===3?`<span class="bdg o stamp">${icoOwn}${t("b_owner_f")}</span>`:""}<span class="bdg p">${icoPend}${t("b_staff_f")} · ${t("b_pending")}</span></div>`;
+ const md=openM(mh(t("ow_t"))+`<div class="mb"><div class="steps">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div><h3 style="font-size:18px">${n}. ${t("ow_s")[n-1]}</h3>${body}</div><div class="acts">${n>1?`<button class="btn" id="oBack">${t("ow_back")}</button>`:""}<button class="btn pri" id="oNext">${n<3?t("ow_next"):t("ow_fin")}</button></div>`);
+ const grab=()=>{if(n!==1)return true;o.d=md.querySelector("#oD").value;o.m=+md.querySelector("#oM").value;o.r=+md.querySelector("#oR").value;o.a=md.querySelector("#oA").value;o.fl=+md.querySelector("#oF").value||1;o.fs=Math.max(o.fl,+md.querySelector("#oFs").value||1);o.p=md.querySelector("#oP").value;o.u=+md.querySelector("#oU").value||0;md.querySelectorAll("[data-am]").forEach(c=>o.am[c.dataset.am]=c.checked?1:0);if(!(+o.p>0)||!(+o.a>0)){md.querySelector("#oErr").textContent=t("ow_err");return false}return true};
+ if(n===1)md.querySelector("#oPh").onchange=e=>{[...e.target.files].slice(0,6-o.ph.length).forEach(f=>o.ph.push(URL.createObjectURL(f)));md.querySelector("#thumbs").innerHTML=o.ph.map(u=>`<img src="${u}" alt="">`).join("")};
+ if(n===2){const my=md.querySelector("#oMy");if(my)my.onclick=()=>{o.myid=1;ownerStep(2,o)};const dc=md.querySelector("#oDoc");if(dc)dc.onchange=()=>{o.doc=1;ownerStep(2,o)};const vd=md.querySelector("#oVid");if(vd)vd.onchange=()=>{o.vid=1;ownerStep(2,o)}}
+ const bk=md.querySelector("#oBack");if(bk)bk.onclick=()=>ownerStep(n-1,o);
+ md.querySelector("#oNext").onclick=()=>{
+  if(!grab())return;
+  if(n<3)return ownerStep(n+1,o);
+  o.visit=md.querySelector("#oVis").value||o.visit;
+  const st=M[o.m],id=1000+Date.now()%100000,R=rnd(id);
+  const raw=[id,o.d,st[2]+(R()-.5)*.008,st[3]+(R()-.5)*.008,o.r,+o.a,o.fl,o.fs,Math.round(+o.p),o.u,0,["furn","ac","wash","net","park","gen","stud","pets"].map(k=>o.am[k]),prog===3?0:null,null,[Math.round(100+R()*400),Math.round(2+R()*10),Math.round(300+R()*900),Math.round(300+R()*1000),Math.round(200+R()*800),Math.round(300+R()*1200)],0,S.user];
+  const arr=store.get("mylistings",[]);arr.push(raw);store.set("mylistings",arr);L.push(mk(raw));
+  closeM();renderStats();renderGrid();toast(t("ow_done",{d:fmtD(new Date(o.visit+"T12:00:00"))}));
+ };
+}
+/* ---------- events ---------- */
+$("#presets").addEventListener("click",e=>{const b=e.target.closest("[data-pre]");if(!b)return;S.preset=b.dataset.pre;S.w={...PRE[S.preset]};store.set("preset",S.preset);store.set("w",S.w);renderSide();renderGrid()});
+$("#prio").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;S.w[k]=+e.target.value;e.target.style.setProperty("--p",S.w[k]/3*100+"%");$("#o_"+k).textContent=t("lv")[S.w[k]];S.preset="custom";document.querySelectorAll("[data-pre]").forEach(b=>b.setAttribute("aria-pressed","false"));store.set("w",S.w);store.set("preset","custom");renderGrid()});
+$("#uniSel").onchange=e=>{S.uni=e.target.value;store.set("uni",S.uni);renderGrid()};
+$("#budget").addEventListener("input",e=>{S.budget=+e.target.value;e.target.style.setProperty("--p",(S.budget-250)/12.5+"%");$("#budgetOut").textContent="$"+S.budget;store.set("budget",S.budget);renderGrid()});
+$("#roomsSeg").addEventListener("click",e=>{const b=e.target.closest("[data-room]");if(!b)return;S.rooms=b.dataset.room;renderSide();renderGrid()});
+[["fBoth","both"],["fAc","ac"],["fFurn","furn"],["fStud","stud"],["fPets","pets"]].forEach(([id,k])=>$("#"+id).onchange=e=>{S.f[k]=e.target.checked?1:0;renderGrid()});
+$("#resetBtn").onclick=()=>{S.rooms="any";S.f={both:0,ac:0,furn:0,stud:0,pets:0};S.q="";$("#q").value="";S.budget=600;S.preset="p_student";S.w={...PRE.p_student};store.set("w",S.w);store.set("preset",S.preset);store.set("budget",600);renderSide();renderGrid()};
+$("#searchForm").onsubmit=e=>{e.preventDefault();S.q=$("#q").value;renderGrid();$("#catalog").scrollIntoView({behavior:RM?"auto":"smooth"})};
+$("#q").addEventListener("input",e=>{if(!e.target.value){S.q="";renderGrid()}});
+$("#grid").addEventListener("click",e=>{const f=e.target.closest("[data-fav]");if(f){e.stopPropagation();toggleFav(+f.dataset.fav,f);return}const c=e.target.closest(".card");if(c)openDetail(c.dataset.id)});
+$("#grid").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("card")){e.preventDefault();openDetail(e.target.dataset.id)}});
+$("#langSel").onchange=e=>{S.lang=e.target.value;store.set("lang",S.lang);renderAll()};
+$("#ownerCta").onclick=openOwner;
+document.querySelector('nav.main a[href="#owners"]').addEventListener("click",e=>{e.preventDefault();openOwner()});
+$("#sideToggle").onclick=e=>{const s=$("#side"),o=!s.classList.contains("open");s.classList.toggle("open",o);e.currentTarget.setAttribute("aria-expanded",o)};
+function route(){const m=/^#listing-(\d+)$/.exec(location.hash);if(m)openDetail(m[1])}
+window.addEventListener("hashchange",route);
+/* ---------- boot ---------- */
+$("#bigOwn").innerHTML=bigStamp("var(--own)",1);$("#bigStaff").innerHTML=bigStamp("var(--staff)",0);
+applyTheme();applyI18n();renderStats();renderSide();renderAuth();
+$("#bar").innerHTML=`<h2>&nbsp;</h2>`;
+$("#grid").innerHTML=Array.from({length:6},()=>`<div class="card skel" aria-hidden="true"><div class="ph"></div><div class="cb"><div class="ln" style="width:55%"></div><div class="ln" style="width:35%;height:22px"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:65%"></div></div></div>`).join("");
+setTimeout(()=>{renderGrid();route()},RM?0:650);
+}
+</script>
+</body>
+</html>
