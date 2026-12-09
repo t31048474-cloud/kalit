@@ -1,0 +1,16 @@
+# Cloudflare Worker for the Kalit Telegram bot.
+# The KV id below is filled in automatically by .github/workflows/deploy-bot.yml
+name = "kalit-bot"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[kv_namespaces]]
+binding = "KV"
+id = "KV_NAMESPACE_ID"
+
+[observability]
+enabled = true

@@ -1,0 +1,6 @@
+{
+  "name": "kalit-bot",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node test/run.mjs" }
+}
