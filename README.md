@@ -15,3 +15,22 @@
 ## Запуск
 
 Один файл `index.html` без сборки. GitHub Pages: Settings → Pages → Branch `main`, папка `/ (root)`.
+
+## Telegram-бот @Kalit_uz_bot
+
+Код бота — в папке `bot/` (Cloudflare Worker: вебхук + проверка ежедневных подборок каждые 15 минут, настройки пользователей хранятся в Cloudflare KV). Картинки квартир для бота — в `bot-img/`, их создаёт `tools/export-bot-data.mjs` из данных сайта.
+
+**Что умеет:** подключение аккаунта сайта (сайт → Профиль → «Подключить Telegram-бота»), `/menu`, карусель квартир с фото и всеми характеристиками, все фото квартиры, точка на карте, запись на просмотр (демо), избранное, фильтры и приоритеты, «Рядом со мной» по геолокации, ежедневная подборка в выбранное время, языки RU / UZ / EN.
+
+**Деплой (один раз):**
+1. Зарегистрируйтесь на cloudflare.com (бесплатно).
+2. My Profile → API Tokens → Create Token → шаблон **Edit Cloudflare Workers** → Create. Скопируйте токен.
+3. Скопируйте **Account ID** (Workers & Pages → справа «Account details»).
+4. В этом репозитории: Settings → Secrets and variables → Actions → New repository secret — добавьте `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `TELEGRAM_BOT_TOKEN`.
+5. Actions → **Deploy Telegram bot** → Run workflow. Дальше бот обновляется сам при каждом изменении в `bot/`.
+
+Токен бота хранится только в секретах GitHub и Cloudflare — в коде его нет.
+
+**Если поменяли квартиры на сайте:** `cd tools && npm i && node export-bot-data.mjs`, затем commit и push.
+
+**Проверка:** `cd bot && node test/run.mjs` — имитирует Telegram и проверяет все сценарии.
